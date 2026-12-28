@@ -1,8 +1,8 @@
 {
-  "name": "restro-pos",
-  "productName": "Restro POS",
+  "name": "spotify",
+  "productName": "Spotify",
   "version": "2.0.0",
-  "description": "Restro POS — Restaurant & Cafe Point of Sale",
+  "description": "Spotify",
   "main": "main.js",
   "scripts": {
     "start": "node server.js",

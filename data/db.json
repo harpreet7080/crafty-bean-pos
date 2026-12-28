@@ -1,15 +1,15 @@
 {
   "settings": {
-    "restaurantName": "Demo Bill",
-    "tagline": "DEMO CITY 00DEMO00000D1Z0",
-    "outletCode": "DEMO01",
-    "platformTitle": "Restro POS (DEMO01)",
-    "address": "123 Demo Street, Demo City",
-    "phone": "987-654-3210",
-    "supportHelp": "1800-000-0000",
-    "gstin": "00DEMO00000D1Z0",
-    "fssai": "10000000000000",
-    "currency": "₹",
+    "restaurantName": "Crafty Bean",
+    "tagline": "SHAHKOT 03ILYPS9916L1ZU",
+    "outletCode": "R447502",
+    "platformTitle": "Spotify (R447502)",
+    "address": "Opposite HDFC Bank, Moga Road, Shahkot (Jal.)",
+    "phone": "810-810-3183",
+    "supportHelp": "07969 223344",
+    "gstin": "03ILYPS9916L1ZU",
+    "fssai": "12122001000123",
+    "currency": "\u20b9",
     "taxRates": {
       "cgst": 2.5,
       "sgst": 2.5
@@ -18,13 +18,12 @@
     "autoPrintKot": true,
     "cashDrawerOpen": 2500,
     "version": "129.0.1",
-    "city": "DEMO CITY",
+    "city": "SHAHKOT",
     "cashier": "biller",
     "footerNote": "Thanks",
-    "billStoreName": "Demo Bill",
+    "billStoreName": "Crafty Bean",
     "silentPrint": true,
-    "targetPrinter": "",
-    "storeName": "Demo Bill"
+    "targetPrinter": ""
   },
   "categories": [
     {
@@ -44,7 +43,7 @@
     },
     {
       "id": "cat_video_favorites",
-      "name": "Chef Favorites- Pan Pizza Fresh Dough",
+      "name": "Spotify Favorites- Pan Pizza Fresh Dough",
       "order": 4
     },
     {
@@ -141,12 +140,12 @@
   "items": [
     {
       "id": "item_cb_special_burger",
-      "name": "Demo Special Burger",
+      "name": "Crafty Bean Special Burger",
       "categoryId": "cat_veg_burger",
       "price": 125,
       "shortCode": "CBSB",
       "isVeg": true,
-      "description": "Signature Demo Bill burger with seasoned patty and fresh veggies",
+      "description": "Signature Spotify burger with seasoned patty and fresh veggies",
       "inStock": true,
       "variants": null,
       "addons": []
@@ -703,7 +702,7 @@
     },
     {
       "id": "cbf_4",
-      "name": "Demo Choice Pizza",
+      "name": "Crafty Bean Choice Pizza",
       "categoryId": "cat_video_favorites",
       "isVeg": true,
       "shortCode": "CBCP",
@@ -1079,7 +1078,7 @@
     },
     {
       "id": "vb_7",
-      "name": "Demo Classic Burger",
+      "name": "Crafty Bean Burger",
       "categoryId": "cat_veg_burger",
       "isVeg": true,
       "shortCode": "CBB",
@@ -1103,7 +1102,7 @@
       "categoryId": "cat_nonveg_burger",
       "isVeg": false,
       "shortCode": "CCB",
-      "price": 130,
+      "price": 75,
       "description": "Crusty golden chicken fillet burger with creamy sauce",
       "inStock": true
     },
@@ -1123,7 +1122,7 @@
       "categoryId": "cat_nonveg_burger",
       "isVeg": false,
       "shortCode": "GCB",
-      "price": 135,
+      "price": 130,
       "description": "Juicy flame grilled chicken breast burger with herb mayo",
       "inStock": true
     },
@@ -1133,7 +1132,7 @@
       "categoryId": "cat_nonveg_burger",
       "isVeg": false,
       "shortCode": "SKB",
-      "price": 125,
+      "price": 135,
       "description": "Tender chicken seekh kebab patty with mint mayo and onions",
       "inStock": true
     },
@@ -1233,7 +1232,7 @@
       "categoryId": "cat_veg_pasta",
       "isVeg": true,
       "shortCode": "RSP",
-      "price": 149,
+      "price": 139,
       "description": "Tangy Italian arrabbiata tomato sauce with bell peppers",
       "inStock": true
     },
@@ -1244,7 +1243,7 @@
       "isVeg": true,
       "shortCode": "MSP_P",
       "price": 149,
-      "description": "Pink sauce pasta — blend of rich cream and tangy tomato sauce",
+      "description": "Pink sauce pasta \u2014 blend of rich cream and tangy tomato sauce",
       "inStock": true
     },
     {
@@ -1513,7 +1512,7 @@
       "categoryId": "cat_salads",
       "isVeg": false,
       "shortCode": "CPCS",
-      "price": 190,
+      "price": 150,
       "description": "Crispy popcorn chicken over garden salad greens with ranch dressing",
       "inStock": true
     },
@@ -1731,7 +1730,7 @@
     },
     {
       "id": "cb_bev4",
-      "name": "Demo Cold Frappe",
+      "name": "Crafty Bean Frappe",
       "categoryId": "cat_cold_beverages",
       "isVeg": true,
       "shortCode": "CBF",
@@ -1975,7 +1974,7 @@
     },
     {
       "id": "hb_4",
-      "name": "Café Latte",
+      "name": "Caf\u00e9 Latte",
       "categoryId": "cat_hot_beverages",
       "isVeg": true,
       "shortCode": "LAT",
@@ -2043,7 +2042,7 @@
     },
     {
       "id": "hb_6",
-      "name": "Café Mocha",
+      "name": "Caf\u00e9 Mocha",
       "categoryId": "cat_hot_beverages",
       "isVeg": true,
       "shortCode": "MOC",
@@ -2280,7 +2279,7 @@
       "isVeg": true,
       "shortCode": "OPEN",
       "price": 1,
-      "description": "Custom special request item (Default ₹1)",
+      "description": "Custom special request item (Default \u20b91)",
       "inStock": true
     },
     {
@@ -2294,461 +2293,103 @@
       "inStock": true,
       "variants": null,
       "addons": []
+    },
+    {
+      "id": "hb_add_on",
+      "name": "Add on Your Choice",
+      "categoryId": "cat_hot_beverages",
+      "price": 40,
+      "shortCode": "AOYC",
+      "isVeg": true,
+      "description": "Custom add-on for hot beverages",
+      "inStock": true,
+      "variants": [
+        {
+          "id": "var_aoyc_reg",
+          "name": "Regular",
+          "price": 40
+        },
+        {
+          "id": "var_aoyc_med",
+          "name": "Medium",
+          "price": 50
+        }
+      ],
+      "addons": []
+    },
+    {
+      "id": "ext_pizza_cheese",
+      "name": "Extra Cheese",
+      "categoryId": "cat_extras",
+      "price": 30,
+      "shortCode": "EXCH",
+      "isVeg": true,
+      "description": "Extra cheese for pizza",
+      "inStock": true,
+      "variants": [
+        {
+          "id": "var_exch_reg",
+          "name": "Regular",
+          "price": 30
+        },
+        {
+          "id": "var_exch_med",
+          "name": "Medium",
+          "price": 50
+        }
+      ],
+      "addons": []
+    },
+    {
+      "id": "ext_pizza_dip",
+      "name": "Dip",
+      "categoryId": "cat_extras",
+      "price": 20,
+      "shortCode": "DIP",
+      "isVeg": true,
+      "description": "Dip for pizza/sides",
+      "inStock": true,
+      "variants": null,
+      "addons": []
+    },
+    {
+      "id": "ext_pizza_topping",
+      "name": "Topping",
+      "categoryId": "cat_extras",
+      "price": 20,
+      "shortCode": "TOP",
+      "isVeg": true,
+      "description": "Extra topping for pizza",
+      "inStock": true,
+      "variants": null,
+      "addons": []
+    },
+    {
+      "id": "ext_pizza_burst",
+      "name": "Cheese Burst",
+      "categoryId": "cat_extras",
+      "price": 40,
+      "shortCode": "CBST",
+      "isVeg": true,
+      "description": "Cheese burst crust upgrade",
+      "inStock": true,
+      "variants": [
+        {
+          "id": "var_cbst_reg",
+          "name": "Regular",
+          "price": 40
+        },
+        {
+          "id": "var_cbst_med",
+          "name": "Medium",
+          "price": 60
+        }
+      ],
+      "addons": []
     }
   ],
-  "tables": [
-    {
-      "id": "T-1",
-      "name": "Table 1",
-      "floor": "Ground Floor",
-      "capacity": 2,
-      "status": "vacant",
-      "currentOrder": null
-    },
-    {
-      "id": "T-2",
-      "name": "Table 2",
-      "floor": "Ground Floor",
-      "capacity": 4,
-      "status": "occupied",
-      "currentOrder": {
-        "billNo": "CB-1042",
-        "amount": 318,
-        "pax": 2,
-        "time": "20 mins ago"
-      }
-    },
-    {
-      "id": "T-3",
-      "name": "Table 3",
-      "floor": "Ground Floor",
-      "capacity": 4,
-      "status": "vacant",
-      "currentOrder": null
-    },
-    {
-      "id": "T-4",
-      "name": "Table 4",
-      "floor": "Ground Floor",
-      "capacity": 6,
-      "status": "billed",
-      "currentOrder": {
-        "billNo": "CB-1041",
-        "amount": 569,
-        "pax": 4,
-        "time": "5 mins ago"
-      }
-    },
-    {
-      "id": "T-5",
-      "name": "Table 5",
-      "floor": "Ground Floor",
-      "capacity": 2,
-      "status": "vacant",
-      "currentOrder": null
-    },
-    {
-      "id": "T-6",
-      "name": "Table 6",
-      "floor": "Ground Floor",
-      "capacity": 4,
-      "status": "vacant",
-      "currentOrder": null
-    },
-    {
-      "id": "T-7",
-      "name": "Table 7",
-      "floor": "1st Floor",
-      "capacity": 4,
-      "status": "vacant",
-      "currentOrder": null
-    },
-    {
-      "id": "T-8",
-      "name": "Table 8",
-      "floor": "1st Floor",
-      "capacity": 6,
-      "status": "occupied",
-      "currentOrder": {
-        "billNo": "CB-1040",
-        "amount": 840,
-        "pax": 5,
-        "time": "35 mins ago"
-      }
-    },
-    {
-      "id": "T-9",
-      "name": "Table 9",
-      "floor": "1st Floor",
-      "capacity": 2,
-      "status": "vacant",
-      "currentOrder": null
-    },
-    {
-      "id": "T-10",
-      "name": "Table 10",
-      "floor": "1st Floor",
-      "capacity": 8,
-      "status": "vacant",
-      "currentOrder": null
-    }
-  ],
+  "orders": [],
   "heldBills": [],
-  "orders": [
-    {
-      "id": "DB-1001",
-      "billNo": "1001",
-      "kotNo": "101",
-      "orderType": "dine-in",
-      "table": "2",
-      "createdAt": "2026-12-28T06:55:00.000Z",
-      "cashier": "biller",
-      "paymentMode": "Cash",
-      "isPaid": true,
-      "status": "completed",
-      "customer": {
-        "name": "Demo Guest 1",
-        "phone": "9000000001"
-      },
-      "items": [
-        {
-          "id": "item_demo_1",
-          "name": "Demo Special Burger",
-          "categoryId": "cat_4",
-          "price": 125,
-          "qty": 2,
-          "isVeg": true
-        },
-        {
-          "id": "item_demo_2",
-          "name": "Peri-Peri Fries",
-          "categoryId": "cat_8",
-          "price": 90,
-          "qty": 1,
-          "isVeg": true
-        }
-      ],
-      "subtotal": 340,
-      "cgst": 8.5,
-      "sgst": 8.5,
-      "total": 357
-    },
-    {
-      "id": "DB-1002",
-      "billNo": "1002",
-      "kotNo": "102",
-      "orderType": "delivery",
-      "table": "",
-      "createdAt": "2026-12-28T08:55:00.000Z",
-      "cashier": "biller",
-      "paymentMode": "UPI",
-      "isPaid": true,
-      "status": "completed",
-      "customer": {
-        "name": "Demo Guest 2",
-        "phone": "9000000002"
-      },
-      "items": [
-        {
-          "id": "item_demo_3",
-          "name": "Demo Choice Pizza",
-          "categoryId": "cat_3",
-          "price": 320,
-          "qty": 1,
-          "isVeg": true
-        },
-        {
-          "id": "item_demo_4",
-          "name": "Demo Cold Frappe",
-          "categoryId": "cat_11",
-          "price": 140,
-          "qty": 1,
-          "isVeg": true
-        }
-      ],
-      "subtotal": 460,
-      "cgst": 11.5,
-      "sgst": 11.5,
-      "total": 498
-    },
-    {
-      "id": "DB-1003",
-      "billNo": "1003",
-      "kotNo": "103",
-      "orderType": "pick-up",
-      "table": "",
-      "createdAt": "2026-12-27T12:55:00.000Z",
-      "cashier": "biller",
-      "paymentMode": "Card",
-      "isPaid": true,
-      "status": "completed",
-      "customer": {
-        "name": "Demo Guest 3",
-        "phone": "9000000003"
-      },
-      "items": [
-        {
-          "id": "item_demo_5",
-          "name": "Demo Classic Burger",
-          "categoryId": "cat_4",
-          "price": 110,
-          "qty": 2,
-          "isVeg": true
-        }
-      ],
-      "subtotal": 220,
-      "cgst": 5.5,
-      "sgst": 5.5,
-      "total": 246
-    },
-    {
-      "id": "DB-1004",
-      "billNo": "1004",
-      "kotNo": "104",
-      "orderType": "dine-in",
-      "table": "4",
-      "createdAt": "2026-12-25T14:55:00.000Z",
-      "cashier": "biller",
-      "paymentMode": "UPI",
-      "isPaid": true,
-      "status": "completed",
-      "customer": {
-        "name": "Demo Guest 4",
-        "phone": "9000000004"
-      },
-      "items": [
-        {
-          "id": "item_demo_6",
-          "name": "Veggie Loaded Pizza",
-          "categoryId": "cat_3",
-          "price": 290,
-          "qty": 1,
-          "isVeg": true
-        },
-        {
-          "id": "item_demo_7",
-          "name": "Cheesy Garlic Breads",
-          "categoryId": "cat_1",
-          "price": 99,
-          "qty": 1,
-          "isVeg": true
-        }
-      ],
-      "subtotal": 389,
-      "cgst": 9.73,
-      "sgst": 9.73,
-      "total": 408
-    }
-  ],
-  "kots": [
-    {
-      "id": "KOT-1",
-      "kotNo": "1",
-      "table": "Table 1",
-      "orderType": "dine-in",
-      "pax": 1,
-      "items": [
-        {
-          "name": "Veggie Loaded Pizza (Medium)",
-          "qty": 2,
-          "isVeg": true,
-          "notes": ""
-        }
-      ],
-      "notes": "",
-      "status": "cooking",
-      "createdAt": "2026-12-21T06:29:32.580Z"
-    },
-    {
-      "id": "KOT-2",
-      "kotNo": "2",
-      "table": "Table 1",
-      "orderType": "dine-in",
-      "pax": 1,
-      "items": [
-        {
-          "name": "Stuffed Garlic Breads",
-          "qty": 1,
-          "isVeg": true,
-          "notes": ""
-        },
-        {
-          "name": "Exotic Garlic Breads",
-          "qty": 1,
-          "isVeg": true,
-          "notes": ""
-        }
-      ],
-      "notes": "",
-      "status": "cooking",
-      "createdAt": "2026-11-11T08:32:50.463Z"
-    },
-    {
-      "id": "KOT-1",
-      "kotNo": "1",
-      "table": "Table 1",
-      "orderType": "dine-in",
-      "pax": 1,
-      "items": [
-        {
-          "name": "Cheesy Garlic Breads",
-          "qty": 1,
-          "isVeg": true,
-          "notes": ""
-        },
-        {
-          "name": "Chicken Garlic Breads",
-          "qty": 1,
-          "isVeg": false,
-          "notes": ""
-        },
-        {
-          "name": "Exotic Garlic Breads",
-          "qty": 1,
-          "isVeg": true,
-          "notes": ""
-        }
-      ],
-      "notes": "",
-      "status": "cooking",
-      "createdAt": "2026-11-11T08:23:17.544Z"
-    }
-  ],
-  "onlineOrders": [
-    {
-      "id": "SWIG-8841",
-      "platform": "Swiggy",
-      "customerName": "Rahul Verma",
-      "phone": "9888123456",
-      "items": [
-        {
-          "name": "Double Cheese Margherita (Regular)",
-          "qty": 1,
-          "price": 169
-        },
-        {
-          "name": "Very Bery Oreo Shakes",
-          "qty": 1,
-          "price": 120
-        }
-      ],
-      "total": 289,
-      "status": "Preparing",
-      "orderTime": "8 mins ago",
-      "rider": "Ramesh Kumar (Assigned)"
-    },
-    {
-      "id": "ZOM-4912",
-      "platform": "Zomato",
-      "customerName": "Priya Mehra",
-      "phone": "9779988112",
-      "items": [
-        {
-          "name": "Crispy Paneer Burger",
-          "qty": 2,
-          "price": 190
-        },
-        {
-          "name": "Peri-Peri Fries",
-          "qty": 1,
-          "price": 90
-        }
-      ],
-      "total": 280,
-      "status": "Ready for Pickup",
-      "orderTime": "15 mins ago",
-      "rider": "Harpreet Singh (Arrived)"
-    }
-  ],
-  "expenses": [],
-  "customers": [
-    {
-      "name": "Demo Guest 1",
-      "phone": "9000000001",
-      "address": "101 Demo Avenue",
-      "visits": 3,
-      "totalSpend": 1050,
-      "points": 45
-    },
-    {
-      "name": "Demo Guest 2",
-      "phone": "9000000002",
-      "address": "202 Demo Park",
-      "visits": 2,
-      "totalSpend": 890,
-      "points": 32
-    }
-  ],
-  "inventory": [
-    {
-      "id": "INV-1",
-      "name": "Arabica Coffee Beans",
-      "unit": "kg",
-      "stock": 12.5,
-      "minThreshold": 3,
-      "costPerUnit": 850
-    },
-    {
-      "id": "INV-2",
-      "name": "Fresh Whole Milk",
-      "unit": "liters",
-      "stock": 24,
-      "minThreshold": 8,
-      "costPerUnit": 60
-    },
-    {
-      "id": "INV-3",
-      "name": "Mozzarella Diced Cheese",
-      "unit": "kg",
-      "stock": 18,
-      "minThreshold": 5,
-      "costPerUnit": 420
-    },
-    {
-      "id": "INV-4",
-      "name": "Fresh Paneer",
-      "unit": "kg",
-      "stock": 9.5,
-      "minThreshold": 4,
-      "costPerUnit": 340
-    },
-    {
-      "id": "INV-5",
-      "name": "Chicken Boneless / Fillet",
-      "unit": "kg",
-      "stock": 14,
-      "minThreshold": 5,
-      "costPerUnit": 260
-    },
-    {
-      "id": "INV-6",
-      "name": "Burger Buns Gourmet",
-      "unit": "pcs",
-      "stock": 65,
-      "minThreshold": 20,
-      "costPerUnit": 12
-    },
-    {
-      "id": "INV-7",
-      "name": "Frozen French Fries",
-      "unit": "kg",
-      "stock": 25,
-      "minThreshold": 10,
-      "costPerUnit": 140
-    },
-    {
-      "id": "INV-8",
-      "name": "Pizza Dough Balls (Fresh)",
-      "unit": "pcs",
-      "stock": 48,
-      "minThreshold": 15,
-      "costPerUnit": 22
-    }
-  ],
-  "cashFlow": {
-    "cashSales": 2613,
-    "currentCash": 2613
-  },
   "analyticsLedger": [],
-  "cashMovements": []
+  "kots": []
 }
