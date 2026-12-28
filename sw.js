@@ -1,5 +1,5 @@
 // Restro POS — Service Worker for 100% Offline PWA Operation
-const CACHE_NAME = 'restro-pos-cache-v9.3';
+const CACHE_NAME = 'spotify-cache-v9.4';
 
 const OFFLINE_URLS = [
   '/',

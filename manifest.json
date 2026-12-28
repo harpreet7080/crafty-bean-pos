@@ -1,7 +1,7 @@
 {
-  "name": "Restro POS",
-  "short_name": "Restro POS",
-  "description": "Restro POS — Restaurant & Cafe Point of Sale",
+  "name": "Spotify",
+  "short_name": "Spotify",
+  "description": "Spotify — Restaurant & Cafe Point of Sale",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
