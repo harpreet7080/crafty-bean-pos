@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Monthly Sales Report - Crafty Bean</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 8.5pt;
+    line-height: 1.3;
+  }
+  .report-header {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .brand-title {
+    font-size: 18pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 4px;
+    letter-spacing: 0.2px;
+  }
+  .report-meta {
+    text-align: right;
+  }
+  .report-badge {
+    display: inline-block;
+    background: #0f172a;
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .report-period {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .report-gen {
+    font-size: 7.5pt;
+    color: #64748b;
+  }
+
+  /* KPI Summary Cards */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .kpi-card.highlight {
+    background: #eff6ff;
+    border-color: #3b82f6;
+  }
+  .kpi-label {
+    font-size: 7pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.3px;
+  }
+  .kpi-val {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 2px;
+  }
+  .kpi-sub {
+    font-size: 6.8pt;
+    color: #64748b;
+    margin-top: 1px;
+  }
+
+  /* Day-by-Day Table */
+  table.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+  table.sales-table th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: right;
+    padding: 4.5px 6px;
+    font-size: 7.5pt;
+    letter-spacing: 0.2px;
+    border: 1px solid #0f172a;
+  }
+  table.sales-table th:first-child,
+  table.sales-table th:nth-child(2),
+  table.sales-table th:nth-child(3) {
+    text-align: center;
+  }
+  table.sales-table td {
+    padding: 3.5px 6px;
+    border: 1px solid #cbd5e1;
+    text-align: right;
+    color: #1e293b;
+  }
+  table.sales-table td.col-center {
+    text-align: center;
+  }
+  table.sales-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  table.sales-table tr.weekend td {
+    background: #fffbeb;
+  }
+  table.sales-table tr.empty-day td {
+    color: #94a3b8;
+  }
+  table.sales-table tfoot td {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    font-weight: 800;
+    font-size: 8.5pt;
+    border: 1px solid #0f172a;
+    padding: 5px 6px;
+  }
+
+  .print-footer {
+    margin-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+  <div class="report-header">
+    <div>
+      <div class="brand-title">Crafty Bean</div>
+      <div class="brand-sub">SHAHKOT &bull; GSTIN: 03ILYPS9916L1ZU</div>
+    </div>
+    <div class="report-meta">
+      <div class="report-badge">Monthly Sales &amp; Tax Audit</div>
+      <div class="report-period">November 2026</div>
+      <div class="report-gen">Generated on 11/11/2026, 22:45 | POS Terminal 1</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card highlight">
+      <div class="kpi-label">Total Revenue</div>
+      <div class="kpi-val">&#8377;1,84,520.00</div>
+      <div class="kpi-sub">Gross collections</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Net Sales</div>
+      <div class="kpi-val">&#8377;1,75,733.33</div>
+      <div class="kpi-sub">Subtotal before tax</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">GST Collected (5%)</div>
+      <div class="kpi-val">&#8377;8,786.67</div>
+      <div class="kpi-sub">CGST + SGST (2.5% each)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Orders</div>
+      <div class="kpi-val">482</div>
+      <div class="kpi-sub">390 Dine-In &bull; 92 Takeaway</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Daily Average</div>
+      <div class="kpi-val">&#8377;6,150.67</div>
+      <div class="kpi-sub">Across 30 calendar days</div>
+    </div>
+  </div>
+
+  <table class="sales-table">
+    <thead>
+      <tr>
+        <th style="width: 28px;">#</th>
+        <th style="text-align: center; width: 75px;">Date</th>
+        <th style="text-align: center; width: 42px;">Day</th>
+        <th style="width: 48px;">Orders</th>
+        <th style="width: 48px;">Dine In</th>
+        <th style="width: 52px;">Takeaway</th>
+        <th>Net Sales (&#8377;)</th>
+        <th>CGST (&#8377;)</th>
+        <th>SGST (&#8377;)</th>
+        <th>Total Tax (&#8377;)</th>
+        <th>Total Sales (&#8377;)</th>
+        <th>Cash (&#8377;)</th>
+        <th>Digital (&#8377;)</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr class="weekend">
+      <td class="col-center">1</td>
+      <td class="col-center" style="font-weight: 600;">01/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sun</td>
+      <td style="font-weight: 600;">18</td>
+      <td>14</td>
+      <td>4</td>
+      <td>6,849.00</td>
+      <td>171.23</td>
+      <td>171.23</td>
+      <td>342.46</td>
+      <td style="font-weight: 700;">7,191.46</td>
+      <td>3,236.16</td>
+      <td>3,955.30</td>
+    </tr>
+<tr class="">
+      <td class="col-center">2</td>
+      <td class="col-center" style="font-weight: 600;">02/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Mon</td>
+      <td style="font-weight: 600;">21</td>
+      <td>16</td>
+      <td>5</td>
+      <td>7,990.50</td>
+      <td>199.76</td>
+      <td>199.76</td>
+      <td>399.52</td>
+      <td style="font-weight: 700;">8,390.02</td>
+      <td>3,775.51</td>
+      <td>4,614.51</td>
+    </tr>
+<tr class="">
+      <td class="col-center">3</td>
+      <td class="col-center" style="font-weight: 600;">03/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Tue</td>
+      <td style="font-weight: 600;">24</td>
+      <td>19</td>
+      <td>5</td>
+      <td>9,132.00</td>
+      <td>228.30</td>
+      <td>228.30</td>
+      <td>456.60</td>
+      <td style="font-weight: 700;">9,588.60</td>
+      <td>4,314.87</td>
+      <td>5,273.73</td>
+    </tr>
+<tr class="">
+      <td class="col-center">4</td>
+      <td class="col-center" style="font-weight: 600;">04/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Wed</td>
+      <td style="font-weight: 600;">15</td>
+      <td>12</td>
+      <td>3</td>
+      <td>5,707.50</td>
+      <td>142.69</td>
+      <td>142.69</td>
+      <td>285.38</td>
+      <td style="font-weight: 700;">5,992.88</td>
+      <td>2,696.80</td>
+      <td>3,296.08</td>
+    </tr>
+<tr class="">
+      <td class="col-center">5</td>
+      <td class="col-center" style="font-weight: 600;">05/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Thu</td>
+      <td style="font-weight: 600;">18</td>
+      <td>14</td>
+      <td>4</td>
+      <td>6,849.00</td>
+      <td>171.23</td>
+      <td>171.23</td>
+      <td>342.46</td>
+      <td style="font-weight: 700;">7,191.46</td>
+      <td>3,236.16</td>
+      <td>3,955.30</td>
+    </tr>
+<tr class="">
+      <td class="col-center">6</td>
+      <td class="col-center" style="font-weight: 600;">06/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Fri</td>
+      <td style="font-weight: 600;">21</td>
+      <td>16</td>
+      <td>5</td>
+      <td>7,990.50</td>
+      <td>199.76</td>
+      <td>199.76</td>
+      <td>399.52</td>
+      <td style="font-weight: 700;">8,390.02</td>
+      <td>3,775.51</td>
+      <td>4,614.51</td>
+    </tr>
+<tr class="weekend">
+      <td class="col-center">7</td>
+      <td class="col-center" style="font-weight: 600;">07/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sat</td>
+      <td style="font-weight: 600;">24</td>
+      <td>19</td>
+      <td>5</td>
+      <td>9,132.00</td>
+      <td>228.30</td>
+      <td>228.30</td>
+      <td>456.60</td>
+      <td style="font-weight: 700;">9,588.60</td>
+      <td>4,314.87</td>
+      <td>5,273.73</td>
+    </tr>
+<tr class="weekend">
+      <td class="col-center">8</td>
+      <td class="col-center" style="font-weight: 600;">08/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sun</td>
+      <td style="font-weight: 600;">15</td>
+      <td>12</td>
+      <td>3</td>
+      <td>5,707.50</td>
+      <td>142.69</td>
+      <td>142.69</td>
+      <td>285.38</td>
+      <td style="font-weight: 700;">5,992.88</td>
+      <td>2,696.80</td>
+      <td>3,296.08</td>
+    </tr>
+<tr class="">
+      <td class="col-center">9</td>
+      <td class="col-center" style="font-weight: 600;">09/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Mon</td>
+      <td style="font-weight: 600;">18</td>
+      <td>14</td>
+      <td>4</td>
+      <td>6,849.00</td>
+      <td>171.23</td>
+      <td>171.23</td>
+      <td>342.46</td>
+      <td style="font-weight: 700;">7,191.46</td>
+      <td>3,236.16</td>
+      <td>3,955.30</td>
+    </tr>
+<tr class="">
+      <td class="col-center">10</td>
+      <td class="col-center" style="font-weight: 600;">10/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Tue</td>
+      <td style="font-weight: 600;">21</td>
+      <td>16</td>
+      <td>5</td>
+      <td>7,990.50</td>
+      <td>199.76</td>
+      <td>199.76</td>
+      <td>399.52</td>
+      <td style="font-weight: 700;">8,390.02</td>
+      <td>3,775.51</td>
+      <td>4,614.51</td>
+    </tr>
+<tr class="">
+      <td class="col-center">11</td>
+      <td class="col-center" style="font-weight: 600;">11/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Wed</td>
+      <td style="font-weight: 600;">24</td>
+      <td>19</td>
+      <td>5</td>
+      <td>9,132.00</td>
+      <td>228.30</td>
+      <td>228.30</td>
+      <td>456.60</td>
+      <td style="font-weight: 700;">9,588.60</td>
+      <td>4,314.87</td>
+      <td>5,273.73</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">12</td>
+      <td class="col-center" style="font-weight: 600;">12/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Thu</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">13</td>
+      <td class="col-center" style="font-weight: 600;">13/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Fri</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day weekend">
+      <td class="col-center">14</td>
+      <td class="col-center" style="font-weight: 600;">14/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sat</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day weekend">
+      <td class="col-center">15</td>
+      <td class="col-center" style="font-weight: 600;">15/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sun</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">16</td>
+      <td class="col-center" style="font-weight: 600;">16/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Mon</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">17</td>
+      <td class="col-center" style="font-weight: 600;">17/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Tue</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">18</td>
+      <td class="col-center" style="font-weight: 600;">18/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Wed</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">19</td>
+      <td class="col-center" style="font-weight: 600;">19/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Thu</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">20</td>
+      <td class="col-center" style="font-weight: 600;">20/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Fri</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day weekend">
+      <td class="col-center">21</td>
+      <td class="col-center" style="font-weight: 600;">21/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sat</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day weekend">
+      <td class="col-center">22</td>
+      <td class="col-center" style="font-weight: 600;">22/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sun</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">23</td>
+      <td class="col-center" style="font-weight: 600;">23/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Mon</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">24</td>
+      <td class="col-center" style="font-weight: 600;">24/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Tue</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">25</td>
+      <td class="col-center" style="font-weight: 600;">25/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Wed</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">26</td>
+      <td class="col-center" style="font-weight: 600;">26/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Thu</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">27</td>
+      <td class="col-center" style="font-weight: 600;">27/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Fri</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day weekend">
+      <td class="col-center">28</td>
+      <td class="col-center" style="font-weight: 600;">28/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sat</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day weekend">
+      <td class="col-center">29</td>
+      <td class="col-center" style="font-weight: 600;">29/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Sun</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+<tr class="empty-day">
+      <td class="col-center">30</td>
+      <td class="col-center" style="font-weight: 600;">30/11/2026</td>
+      <td class="col-center" style="font-weight: 500;">Mon</td>
+      <td style="font-weight: 600;">-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td style="font-weight: 700;">0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3" style="text-align: center;">MONTHLY GRAND TOTALS</td>
+        <td style="text-align: right;">482</td>
+        <td style="text-align: right;">390</td>
+        <td style="text-align: right;">92</td>
+        <td style="text-align: right;">1,75,733.33</td>
+        <td style="text-align: right;">4,393.33</td>
+        <td style="text-align: right;">4,393.33</td>
+        <td style="text-align: right;">8,786.67</td>
+        <td style="text-align: right;">1,84,520.00</td>
+        <td style="text-align: right;">83,034.00</td>
+        <td style="text-align: right;">1,01,486.00</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="print-footer">
+    <div>Crafty Bean POS &bull; Confidential Business Audit Report</div>
+    <div>Complete Calendar Breakdown (1st to 30th) &bull; Verified Authenticated Record</div>
+  </div>
+</body>
+</html>

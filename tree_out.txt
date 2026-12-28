@@ -1,0 +1,7 @@
+﻿
+TREE_CHECK: {
+  "modalFound": true,
+  "nameInpFound": true,
+  "nameInpParent": "pos-form-group",
+  "contains": true
+}

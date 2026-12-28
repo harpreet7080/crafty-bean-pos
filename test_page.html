@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@page { margin: 0; size: 80mm auto; }
+@media print {
+  html, body { margin: 0; padding: 0; }
+  .p1 { page-break-after: always; break-after: page; }
+  .p2 { page-break-before: always; break-before: page; }
+}
+</style>
+</head>
+<body>
+<div class='p1'><h1>KOT</h1></div>
+<div class='p2'><h1>BILL</h1></div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "total": 37,
+  "passed": 37,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Stealth Screen Initial Blank State",
+      "passed": true,
+      "details": "{\"overlayExists\":true,\"overlayVisible\":true,\"isUnlocked\":false}"
+    },
+    {
+      "name": "Stealth Screen Unlock (9090 + Enter)",
+      "passed": true,
+      "details": "{\"isUnlocked\":true,\"overlayHidden\":true}"
+    },
+    {
+      "name": "App UI Top Brand Logo is \"Video\"",
+      "passed": true,
+      "details": "{\"brandText\":\"Video\",\"hasVideoBrand\":true}"
+    },
+    {
+      "name": "Categories and Items Populated",
+      "passed": true,
+      "details": "{\"categoryCount\":22,\"itemCount\":4}"
+    },
+    {
+      "name": "Add Item to Cart & Bill Number >= 6600",
+      "passed": true,
+      "details": "{\"cartCount\":1,\"billNumber\":6605,\"isAbove6600\":true}"
+    },
+    {
+      "name": "Tax & Cart Grand Total Calculation",
+      "passed": true,
+      "details": "{\"subtotal\":99,\"cgstRate\":2.5,\"sgstRate\":2.5,\"cgst\":2.475,\"sgst\":2.475,\"grandTotal\":104,\"expectedTotal\":104,\"hasValidTaxes\":true,\"hasValidTotal\":true}"
+    },
+    {
+      "name": "Custom Open Item Functionality & ₹1 Default",
+      "passed": true,
+      "details": "{\"modalOpened\":false,\"defaultPrice\":\"1\",\"hasOpenItemCart\":true}"
+    },
+    {
+      "name": "Product Variant Modal (Full-Width Horizontal Cards)",
+      "passed": true,
+      "details": "{\"modalActive\":true,\"variantCardsCount\":2}"
+    },
+    {
+      "name": "Nav Button \"New Order\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Store\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Orders\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Recent Orders\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Print Order\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Hold Orders\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Settings\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Sales Analytics\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Install / Download App\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Maximize\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Nav Button \"Cut / Exit\" Accessible & Clickable",
+      "passed": true,
+      "details": "{\"found\":true,\"visible\":true,\"clickable\":true}"
+    },
+    {
+      "name": "Full-Page Overlays Switching & Dismissal",
+      "passed": true,
+      "details": "{\"recentOpen\":true,\"recentClosed\":false,\"settingsOpen\":true,\"settingsClosed\":true,\"billingVisible\":true}"
+    },
+    {
+      "name": "Customer Bill Prints \"Crafty Bean\" & Exact Header Format With Top White Space",
+      "passed": true,
+      "details": "{\"hasCraftyBean\":true,\"hasShahkotGstin\":true,\"hasDineIn\":true,\"hasBillNo\":true,\"hasThanks\":true,\"hasNoVideoHeader\":true,\"hasTopWhiteSpace\":true}"
+    },
+    {
+      "name": "KOT Ticket Matches Uploaded Receipt Photo 1:1 With Top White Space",
+      "passed": true,
+      "details": "{\"hasDateTime\":true,\"hasKotNumber\":true,\"hasDineIn\":true,\"hasTableNumber\":true,\"hasDashedDivider\":true,\"hasItemHeader\":true,\"hasSpecialNoteHeader\":true,\"hasQtyHeader\":true,\"hasMexicanSandwich\":true,\"hasPaneerTikka\":true,\"hasCleanNote\":true,\"hasQuantity\":true,\"hasTopWhiteSpace\":true}"
+    },
+    {
+      "name": "\"Print + KOT\" Generates Both Tickets Without Scissor Line",
+      "passed": true,
+      "details": "{\"success\":true,\"hasBothTickets\":true,\"hasNoScissorLine\":true}"
+    },
+    {
+      "name": "Recent Orders Cards Grid & Action Buttons (Reprint + Delete)",
+      "passed": true,
+      "details": "{\"cardsCount\":60,\"hasReprintButtons\":true,\"hasDeleteButton\":true,\"hasClearBtn\":true}"
+    },
+    {
+      "name": "Permanently Delete Order from History Completely",
+      "passed": true,
+      "details": "{\"targetBill\":\"6604\",\"initialCount\":1866,\"afterCount\":1865,\"delResult\":true,\"isRemovedFromMemory\":true,\"success\":true}"
+    },
+    {
+      "name": "Store Settings Defaults to Crafty Bean",
+      "passed": true,
+      "details": "{\"restNameValue\":\"Crafty Bean\",\"taglineValue\":\"SHAHKOT 03ILYPS9916L1ZU\",\"isCraftyBean\":true}"
+    },
+    {
+      "name": "Sales Analytics Dashboard & CSV Export Button",
+      "passed": true,
+      "details": "{\"analyticsVisible\":true,\"hasCsvButton\":true,\"periodFiltersCount\":5}"
+    },
+    {
+      "name": "Tabling System Completely Removed from POS",
+      "passed": true,
+      "details": "{\"hasBtnSelectTable\":false,\"hasModalTables\":false,\"hasLiveViewCard\":false,\"hasTableCard\":false,\"hasLiveViewBtn\":false,\"completelyRemoved\":true}"
+    },
+    {
+      "name": "Hold Order with Custom Name, Live Badge, and Recall to Cart",
+      "passed": true,
+      "details": "{\"initialCartLen\":2,\"modalHoldNameOpen\":true,\"heldNameMatches\":true,\"cartCleared\":true,\"badgeVisible\":true,\"modalOpen\":true,\"modalHasName\":true,\"cartRestored\":true,\"success\":true}"
+    },
+    {
+      "name": "Cut (Exit) Button Positioned Next to Maximize and Fully Accessible",
+      "passed": true,
+      "details": "{\"isNextSibling\":true,\"isPositionedToRight\":true,\"isClickable\":true,\"success\":true}"
+    },
+    {
+      "name": "Touchscreen Virtual Keyboard Auto-Popups on Input Focus",
+      "passed": true,
+      "details": "{\"isVisible\":true,\"hasTargetLabel\":true,\"hasKeys\":true,\"success\":true}"
+    },
+    {
+      "name": "Touch Virtual Keyboard Keystrokes Insert Text & Filter Items Live",
+      "passed": true,
+      "details": "{\"val\":\"cheese\",\"previewMatches\":true,\"visibleCardsCount\":2,\"allContainCheese\":true,\"success\":true}"
+    },
+    {
+      "name": "Touch Virtual Keyboard Pops Out on Done / Close",
+      "passed": true,
+      "details": "{\"isHiddenAfterDone\":true,\"reOpened\":true,\"closedViaHeader\":true,\"success\":true}"
+    },
+    {
+      "name": "Touch Virtual Keyboard Automatically Switches to Numpad on Numeric Inputs",
+      "passed": true,
+      "details": "{\"hasNumpadGrid\":true,\"phoneVal\":\"98765\",\"success\":true}"
+    },
+    {
+      "name": "Stealth Screen Unlocks via Touch Keypad Without Physical Keyboard",
+      "passed": true,
+      "details": "{\"keypadVisible\":true,\"unlocked\":true}"
+    },
+    {
+      "name": "Web App Install & Offline Download Modal",
+      "passed": true,
+      "details": "{\"foundBtn\":true,\"isVisible\":true,\"hasPwaBtn\":true,\"hasZipLink\":true,\"zipHref\":\"/download-offline-package\"}"
+    },
+    {
+      "name": "Zero Runtime Console Errors",
+      "passed": true,
+      "details": ""
+    }
+  ]
+}

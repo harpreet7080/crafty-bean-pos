@@ -1,0 +1,37 @@
+{
+  "name": "Restro POS",
+  "short_name": "Restro POS",
+  "description": "Restro POS — Restaurant & Cafe Point of Sale",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Order",
+      "url": "./index.html#new-order",
+      "description": "Start a new billing order"
+    },
+    {
+      "name": "Sales Analytics",
+      "url": "./index.html#analytics",
+      "description": "View sales reports"
+    }
+  ]
+}

@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title> </title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Spotify">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="style.css?v=7.1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style id="analytics-bulletproof-css">
+
+/* CRITICAL ANALYTICS LAYOUT OVERRIDES */
+.view-analytics {
+    position: absolute !important;
+    top: 66px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: #f8fafc !important;
+    z-index: 55 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.analytics-page-subbar {
+    height: auto !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+    border-bottom: 1.5px solid #e2e8f0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 10px 24px !important;
+    flex-shrink: 0 !important;
+    gap: 10px !important;
+}
+
+.analytics-subbar-top-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 16px !important;
+}
+
+.analytics-subbar-filter-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+}
+
+.analytics-title-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.analytics-page-badge {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+    background: #e0f2fe !important;
+    color: #0284c7 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.analytics-subbar-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.analytics-kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 14px !important;
+}
+
+@media (max-width: 1300px) {
+    .analytics-kpi-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .analytics-kpi-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- STEALTH SCREEN: Solid blank white screen disguise with salted cryptographic hash verification -->
+    <div id="stealth-blank-screen" class="stealth-blank-screen hidden" style="display:none !important;" tabindex="0">
+        <div id="stealth-touch-trigger" class="stealth-touch-trigger" title="Touch Unlock Area"></div>
+        <div id="stealth-touch-keypad" class="stealth-touch-keypad hidden">
+            <div style="font-size:11px; color:#64748b; font-weight:700; letter-spacing:1px; text-transform:uppercase;">Touch Terminal PIN</div>
+            <div style="font-size:11px; color:#2563eb; font-weight:700; margin:2px 0 4px 0;">Default PIN: 9090 or 1234</div>
+            <div id="stealth-pin-dots" style="display:flex; gap:8px; margin:6px 0 10px 0;">
+                <span class="stealth-pin-dot"></span>
+                <span class="stealth-pin-dot"></span>
+                <span class="stealth-pin-dot"></span>
+                <span class="stealth-pin-dot"></span>
+            </div>
+            <div class="stealth-keypad-grid">
+                <button type="button" class="st-key" data-num="1">1</button>
+                <button type="button" class="st-key" data-num="2">2</button>
+                <button type="button" class="st-key" data-num="3">3</button>
+                <button type="button" class="st-key" data-num="4">4</button>
+                <button type="button" class="st-key" data-num="5">5</button>
+                <button type="button" class="st-key" data-num="6">6</button>
+                <button type="button" class="st-key" data-num="7">7</button>
+                <button type="button" class="st-key" data-num="8">8</button>
+                <button type="button" class="st-key" data-num="9">9</button>
+                <button type="button" class="st-key st-fn" data-num="C">C</button>
+                <button type="button" class="st-key" data-num="0">0</button>
+                <button type="button" class="st-key st-done" data-num="enter">↵</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-root">
+
+        <!-- ================= TOP WINDOW TITLEBAR ================= -->
+        <div id="window-titlebar" class="window-titlebar" style="display: none;">
+            <div class="window-title-left">
+                <span class="window-title-text" id="window-title-outlet">Spotify</span>
+            </div>
+            <div class="window-title-controls">
+                <button class="win-btn" id="win-btn-min" title="Minimize">─</button>
+                <button class="win-btn" id="win-btn-max" title="Maximize">□</button>
+                <button class="win-btn win-btn-close" id="win-btn-close" title="Close">✕</button>
+            </div>
+        </div>
+
+        <!-- ================= MAIN NAVBAR ================= -->
+        <header id="main-navbar" class="main-navbar">
+            <div class="nav-left">
+                <!-- Hamburger menu -->
+                <button id="btn-hamburger" class="nav-hamburger-btn" title="Operations & Navigation Menu">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" fill="none">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <!-- Software Brand Logo (Spotify Logo + Spotify) -->
+                <div class="irepos-brand" id="brand-logo-trigger" title="Spotify">
+                    <div class="brand-spotify-logo">
+                        <svg viewBox="0 0 168 168" width="28" height="28" style="display:block; border-radius:50%; box-shadow:0 0 10px rgba(30,215,96,0.35);">
+                            <path fill="#1ED760" d="M83.996.277C37.747.277.253 37.77.253 84.019c0 46.251 37.494 83.741 83.743 83.741 46.254 0 83.744-37.49 83.744-83.741 0-46.246-37.49-83.739-83.744-83.739z"/>
+                            <path fill="#000000" d="M126.862 121.284c-1.558 2.554-4.887 3.364-7.441 1.806-20.384-12.454-46.046-15.275-76.26-8.368-2.924.667-5.83-1.156-6.497-4.08-.667-2.923 1.156-5.83 4.08-6.497 33.076-7.562 61.439-4.331 84.312 9.698 2.554 1.558 3.364 4.887 1.806 7.441zm10.748-23.906c-1.959 3.187-6.136 4.195-9.323 2.236-23.33-14.341-58.895-18.491-86.486-10.117-3.606 1.094-7.411-.967-8.505-4.573-1.094-3.606.967-7.411 4.573-8.505 31.517-9.563 70.669-4.945 97.505 11.579 3.187 1.959 4.195 6.136 2.236 9.323zm1.03-24.898c-27.973-16.611-74.19-18.145-100.865-10.05-4.288 1.301-8.819-1.127-10.12-5.415-1.301-4.288 1.127-8.819 5.415-10.12 30.638-9.299 81.657-7.525 113.882 11.602 3.86 2.29 5.12 7.28 2.83 11.14-2.29 3.86-7.28 5.12-11.14 2.83z"/>
+                        </svg>
+                    </div>
+                    <div class="irepos-brand-text">
+                        <span class="irepos-main">Spotify</span>
+                    </div>
+                </div>
+
+                <!-- New Order Button (Bright Pink Pill) -->
+                <button id="btn-new-order" class="btn-new-order" title="Clear current ticket & start new order">
+                    New Order
+                </button>
+
+                <!-- Search Pill for Bill No -->
+                <div class="nav-pill-box" id="pill-search-bill" title="Search Bill Number">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="#1e293b">
+                        <rect x="2" y="4" width="2" height="16"/>
+                        <rect x="6" y="4" width="1.2" height="16"/>
+                        <rect x="9" y="4" width="2.8" height="16"/>
+                        <rect x="14" y="4" width="1.2" height="16"/>
+                        <rect x="17" y="4" width="2.5" height="16"/>
+                        <rect x="21" y="4" width="1.2" height="16"/>
+                    </svg>
+                    <input type="text" id="nav-search-bill" placeholder="Bill No." autocomplete="off">
+                </div>
+
+                <!-- Search Pill for KOT No -->
+                <div class="nav-pill-box" id="pill-search-kot" title="Search KOT Number">
+                    <svg viewBox="0 0 24 24" width="15" height="15" stroke="#1e293b" stroke-width="2.4" fill="none">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+                    </svg>
+                    <input type="text" id="nav-search-kot" placeholder="KOT No." autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Right Utility Icon Buttons -->
+            <div class="nav-right">
+                <button class="nav-icon-action" id="btn-nav-print-order" title="Print Current Order">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Print Order</span>
+                </button>
+
+                <button class="nav-icon-action" id="btn-nav-store" title="Open Store Operations">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Store</span>
+                </button>
+
+                <button class="nav-icon-action" id="btn-nav-orders" title="Order History & Settlement">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Orders</span>
+                </button>
+
+                <button class="nav-icon-action" id="btn-nav-recent" title="Recent Bills">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Recent</span>
+                </button>
+
+                <!-- Hold / Parked Orders Button with Live Counter Badge (Replaces Alert Icon) -->
+                <button class="nav-icon-action" id="btn-nav-hold" title="View Held Orders">
+                    <div class="nav-icon-wrap has-badge">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="10" y1="15" x2="10" y2="9"></line>
+                            <line x1="14" y1="15" x2="14" y2="9"></line>
+                        </svg>
+                        <span class="nav-badge-count" id="hold-badge-counter" style="display:none;">0</span>
+                    </div>
+                    <span class="nav-icon-label">Hold</span>
+                </button>
+
+                <button class="nav-icon-action" id="btn-nav-analytics" title="Sales Analytics &amp; Revenue Reports">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Sales</span>
+                </button>
+
+                <button class="nav-icon-action" id="btn-nav-settings" title="Settings &amp; Store Management">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Settings</span>
+                </button>
+
+                <button class="nav-icon-action" id="btn-nav-logout" title="Cashier Shift Logout">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Logout</span>
+                </button>
+
+                <!-- Touchscreen Virtual Keyboard Toggle -->
+                <button class="nav-icon-action" id="btn-nav-keyboard" title="Toggle On-Screen Touch Keyboard">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                            <line x1="6" y1="8" x2="6.01" y2="8"></line>
+                            <line x1="10" y1="8" x2="10.01" y2="8"></line>
+                            <line x1="14" y1="8" x2="14.01" y2="8"></line>
+                            <line x1="18" y1="8" x2="18.01" y2="8"></line>
+                            <line x1="6" y1="12" x2="6.01" y2="12"></line>
+                            <line x1="10" y1="12" x2="10.01" y2="12"></line>
+                            <line x1="14" y1="12" x2="14.01" y2="12"></line>
+                            <line x1="18" y1="12" x2="18.01" y2="12"></line>
+                            <line x1="8" y1="16" x2="16" y2="16"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Touch</span>
+                </button>
+
+                <!-- Install / Download Web App to PC -->
+                <button class="nav-icon-action" id="btn-nav-install" title="Download & Install App on PC">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Install</span>
+                </button>
+
+                <!-- Maximize / Fullscreen Button on Top Right -->
+                <button class="nav-icon-action btn-nav-fullscreen" id="btn-nav-fullscreen" title="Maximize Screen (Fullscreen Mode F11)">
+                    <div class="nav-icon-wrap">
+                        <svg id="fullscreen-icon" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label" id="fullscreen-label">Maximize</span>
+                </button>
+
+                <!-- Cut / Close / Exit Software Button -->
+                <button class="nav-icon-action btn-nav-close" id="btn-nav-close" title="Close / Exit Software">
+                    <div class="nav-icon-wrap">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                    <span class="nav-icon-label">Exit</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ================= MAIN BILLING VIEW ================= -->
+        <main id="pos-billing-view" class="pos-billing-view">
+
+            <!-- 1. LEFT SIDEBAR: CATEGORIES LIST -->
+            <aside class="pos-category-sidebar" id="pos-category-sidebar">
+                <div class="categories-list" id="categories-container">
+                    <!-- Populated dynamically via JS matching the exact list in the photo -->
+                </div>
+            </aside>
+
+            <!-- 2. MIDDLE AREA: ITEM SELECTION & GRID -->
+            <section class="pos-items-workspace">
+                <!-- Search inputs sub-bar -->
+                <div class="items-search-bar">
+                    <div class="item-search-box">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="#64748b" stroke-width="2.2" fill="none">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="input-item-search" placeholder="Search item" autocomplete="off">
+                        <button id="btn-clear-item-search" class="btn-clear-search hidden">&times;</button>
+                    </div>
+                    <div class="shortcode-search-box">
+                        <input type="text" id="input-short-code" placeholder="Short Code" autocomplete="off" title="Type code and hit Enter">
+                        <span class="shortcode-caret">▾</span>
+                    </div>
+                    <button class="filter-caret-btn" title="Filter View">
+                        <span>▾</span>
+                    </button>
+                </div>
+
+                <!-- Product Cards Grid -->
+                <div class="items-grid-container" id="items-grid-container">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- 3. RIGHT PANEL: ORDER CART & BILLING (MATCHING SCREENSHOT) -->
+            <aside class="pos-cart-panel" id="pos-cart-panel">
+
+                <!-- Order Type Tabs: Dine In / Delivery / Pick Up -->
+                <div class="order-type-tabs" id="order-type-tabs">
+                    <button class="order-type-tab active" data-type="dine-in">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M4 19h16v2H4zM6 10v7h2v-7H6zm10 0v7h2v-7h-2zm-7-5v3h6V5H9zm8 3h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-3v5zm-12 0h2V2H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2z"/>
+                        </svg>
+                        <span>Dine In</span>
+                    </button>
+                    <button class="order-type-tab" data-type="delivery">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="5" cy="18" r="3"></circle>
+                            <circle cx="19" cy="18" r="3"></circle>
+                            <path d="M12 18h4l2-7H9l-2 7h5"></path>
+                            <path d="M9 11V6h4l2 5"></path>
+                        </svg>
+                        <span>Delivery</span>
+                    </button>
+                    <button class="order-type-tab" data-type="pick-up">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span>Pick Up</span>
+                    </button>
+                </div>
+
+                <!-- Sub-bar: Customer, Staff, Charges/Discount + Order Type -->
+                <div class="cart-info-subbar">
+                    <div class="subbar-squares-left">
+                        <!-- Customer Details -->
+                        <button class="subbar-square-btn" id="btn-select-customer" title="Customer Details">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="#1e293b" stroke-width="2.2" fill="none">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </button>
+
+                        <!-- Square 3: 👥 Waiter / Staff F1 -->
+                        <button class="subbar-square-btn" id="btn-select-pax" title="Staff / Waiter (F1)">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="#1e293b" stroke-width="2" fill="none">
+                                <path d="M17 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M9 21v-2a4 4 0 0 0-4-4H4a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="sq-code">F1</span>
+                        </button>
+
+                        <!-- Square 4: (₹) Rupee Charges/Discount -->
+                        <button class="subbar-square-btn" id="btn-order-notes" title="Discount / Special Charges">
+                            <span class="sq-rupee">₹</span>
+                        </button>
+                    </div>
+
+                    <!-- Big Orange Action Button on Right -->
+                    <button class="cart-orange-btn" id="cart-order-type-badge">
+                        Dine In
+                    </button>
+                </div>
+
+                <!-- Table Header: ITEMS | CHECK ITEMS | QTY. | PRICE -->
+                <div class="cart-table-head">
+                    <span class="col-items">ITEMS</span>
+                    <span class="col-check">CHECK ITEMS</span>
+                    <span class="col-qty">QTY.</span>
+                    <span class="col-price">PRICE</span>
+                </div>
+
+                <!-- Cart Items Scrollable Container -->
+                <div class="cart-items-container" id="cart-items-container">
+                    <!-- Empty State Matching Screenshot Exactly -->
+                    <div class="cart-empty-state" id="cart-empty-state">
+                        <div class="empty-plate-art">
+                            <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#b0bec5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Fork on Left -->
+                                <path d="M22 24v22a4 4 0 0 0 4 4v26M18 24v16M26 24v16M30 24v16"></path>
+                                <!-- Plate in Center -->
+                                <circle cx="54" cy="50" r="26" stroke="#b0bec5" stroke-width="2.2"></circle>
+                                <circle cx="54" cy="50" r="17" stroke="#cfd8dc" stroke-width="1.8"></circle>
+                                <!-- Knife on Right -->
+                                <path d="M82 24v52a2 2 0 0 1-3 0V38c0-8 3-14 3-14z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Filled Order Rows rendered by JS -->
+                    <div class="cart-rows-list" id="cart-rows-list"></div>
+                </div>
+
+                <!-- Bottom Billing & Payment Section -->
+                <div class="cart-bottom-section">
+
+                    <!-- Split & Total Bar -->
+                    <div class="cart-totals-bar">
+                        <button id="btn-split-bill" class="btn-split-link" title="Split Bill between guests">
+                            Split
+                        </button>
+                        <div class="total-display-group">
+                            <span class="total-label">Total</span>
+                            <span class="total-amount" id="cart-total-display">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Segmented Payment Toolbar (Exact Replica of Reference) -->
+                    <div class="cart-payment-segmented-bar" id="cart-payment-bar">
+                        <!-- 1. Not Paid -->
+                        <div class="pay-segment-btn" id="seg-pay-notpaid" data-mode="Not Paid" role="button" tabindex="0">
+                            <div class="pay-seg-icon icon-notpaid">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
+                                </svg>
+                            </div>
+                            <span class="pay-seg-label">Not Paid</span>
+                            <div class="pay-seg-check">
+                                <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- 2. Cash (DEFAULT ACTIVE) -->
+                        <div class="pay-segment-btn active" id="seg-pay-cash" data-mode="Cash" role="button" tabindex="0">
+                            <div class="pay-seg-icon icon-cash">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="6" width="20" height="12" rx="2.5"></rect>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <line x1="6" y1="12" x2="6.01" y2="12"></line>
+                                    <line x1="18" y1="12" x2="18.01" y2="12"></line>
+                                </svg>
+                            </div>
+                            <span class="pay-seg-label">Cash</span>
+                            <div class="pay-seg-check">
+                                <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- 3. Card -->
+                        <div class="pay-segment-btn" id="seg-pay-card" data-mode="Card" role="button" tabindex="0">
+                            <div class="pay-seg-icon icon-card">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                                </svg>
+                            </div>
+                            <span class="pay-seg-label">Card</span>
+                            <div class="pay-seg-check">
+                                <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- 4. More -->
+                        <div class="pay-segment-btn pay-seg-more-wrap" id="seg-pay-more" role="button" tabindex="0">
+                            <div class="pay-seg-icon icon-more">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="18 15 12 9 6 15"></polyline>
+                                </svg>
+                            </div>
+                            <span class="pay-seg-label" id="pay-more-label">More</span>
+                            <div class="pay-seg-check">
+                                <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <!-- More Dropdown -->
+                            <div class="pay-more-dropdown hidden" id="pay-more-dropdown">
+                                <button type="button" class="more-opt" data-mode="UPI">📱 UPI / QR Code</button>
+                                <button type="button" class="more-opt" data-mode="Swiggy">🛵 Swiggy Pay</button>
+                                <button type="button" class="more-opt" data-mode="Zomato">🔴 Zomato Pay</button>
+                                <button type="button" class="more-opt" data-mode="Due">📒 Due / Khata</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1/2's Paid Checkbox Row -->
+                    <div class="cart-half-paid-row">
+                        <label class="half-paid-checkbox-label">
+                            <input type="checkbox" id="check-half-paid">
+                            <span class="custom-check-box"></span>
+                            <span class="half-paid-text">1/2's Paid</span>
+                        </label>
+                    </div>
+
+                    <!-- Action Buttons: Save, Save & Print, Save & EBill, KOT, KOT & Print, Hold -->
+                    <div class="cart-actions-row">
+                        <button id="btn-save" class="btn-action btn-pink" title="Save Bill (Unpaid/Open)">
+                            Save
+                        </button>
+                        <button id="btn-save-print" class="btn-action btn-pink" title="Save &amp; Print Thermal Bill">
+                            Save &amp; Print
+                        </button>
+                        <button id="btn-save-ebill" class="btn-action btn-pink" title="Save &amp; Send WhatsApp E-Bill">
+                            Save &amp; EBill
+                        </button>
+                        <button id="btn-kot" class="btn-action btn-blue" title="Generate KOT for Kitchen">
+                            KOT
+                        </button>
+                        <button id="btn-kot-print" class="btn-action btn-blue" title="Generate KOT &amp; Print Ticket (Bill + KOT)">
+                            Print + KOT
+                        </button>
+                        <button id="btn-hold" class="btn-action btn-hold" title="Hold / Park Current Ticket">
+                            Hold
+                        </button>
+                    </div>
+
+                </div>
+
+                </div>
+            </aside>
+        </main>
+
+        <!-- ================= FULL OPERATIONS / BACKOFFICE SCREEN (VERSION 129.0.1) ================= -->
+        <!-- Matching Photo 8.15.39 and 8.15.40 -->
+        <section id="view-operations" class="view-operations hidden">
+            <div class="operations-subbar">
+                <div class="ops-title-group">
+                    <h2 class="ops-main-title">Operations</h2>
+                    <span class="ops-version-badge" id="ops-version-label">Version: 129.0.1</span>
+                </div>
+                <button id="btn-close-operations" class="btn-ops-close">
+                    ← Back to Billing Screen
+                </button>
+            </div>
+
+            <div class="operations-content-scroll">
+
+                <!-- 1. Orders & Billing Group -->
+                <div class="ops-section-block">
+                    <h3 class="ops-section-heading">Orders &amp; Billing</h3>
+                    <div class="ops-cards-grid">
+                        <div class="ops-card" data-action="orders">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+                            </div>
+                            <span class="ops-card-label">Orders</span>
+                        </div>
+                        <div class="ops-card" data-action="analytics">
+                            <div class="ops-card-icon" style="background:#e0f2fe; color:#0284c7;">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </div>
+                            <span class="ops-card-label">Sales Analytics &amp; Reports</span>
+                        </div>
+                        <div class="ops-card" data-action="online-orders">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+                            </div>
+                            <span class="ops-card-label">Online Orders</span>
+                        </div>
+                        <div class="ops-card" data-action="kots">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </div>
+                            <span class="ops-card-label">KOTs</span>
+                        </div>
+                        <div class="ops-card" data-action="due-payment">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+                            </div>
+                            <span class="ops-card-label">Due Payment</span>
+                        </div>
+                        <div class="ops-card" data-action="billing">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                            </div>
+                            <span class="ops-card-label">Billing Screen</span>
+                        </div>
+                        <div class="ops-card" data-action="print-center">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            </div>
+                            <span class="ops-card-label">Bill / KOT Print</span>
+                        </div>
+                        <div class="ops-card" data-action="held-bills">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="10" y1="15" x2="10" y2="9"></line><line x1="14" y1="15" x2="14" y2="9"></line></svg>
+                            </div>
+                            <span class="ops-card-label">Hold Orders</span>
+                        </div>
+                        <div class="ops-card" data-action="custom-status">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            </div>
+                            <span class="ops-card-label">Custom Order Status</span>
+                        </div>
+                        <div class="ops-card" data-action="delivery-boys">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h3"/></svg>
+                            </div>
+                            <span class="ops-card-label">Delivery Boys</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Payments & Finance Group -->
+                <div class="ops-section-block">
+                    <h3 class="ops-section-heading">Payments &amp; Finance</h3>
+                    <div class="ops-cards-grid">
+                        <div class="ops-card" data-action="cash-flow">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="18" y2="12"/></svg>
+                            </div>
+                            <span class="ops-card-label">Cash Flow</span>
+                        </div>
+                        <div class="ops-card" data-action="expense">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
+                            </div>
+                            <span class="ops-card-label">Expense</span>
+                        </div>
+                        <div class="ops-card" data-action="withdrawal">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 2v14M19 9l-7 7-7-7M5 20h14"/></svg>
+                            </div>
+                            <span class="ops-card-label">Withdrawal</span>
+                        </div>
+                        <div class="ops-card" data-action="cash-topup">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+                            </div>
+                            <span class="ops-card-label">Cash Top-Up</span>
+                        </div>
+                        <div class="ops-card" data-action="currency-conversion">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                            </div>
+                            <span class="ops-card-label">Currency Conversion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Menu & Inventory Group -->
+                <div class="ops-section-block">
+                    <h3 class="ops-section-heading">Menu &amp; Inventory</h3>
+                    <div class="ops-cards-grid">
+                        <div class="ops-card" data-action="menu-edit">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                            </div>
+                            <span class="ops-card-label">Menu</span>
+                        </div>
+                        <div class="ops-card" data-action="item-on-off">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="16" cy="12" r="3"/></svg>
+                            </div>
+                            <span class="ops-card-label">Menu Item On Off</span>
+                        </div>
+                        <div class="ops-card" data-action="tax">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><text x="7" y="16" font-size="8" font-family="sans-serif" font-weight="bold" fill="currentColor">TAX</text></svg>
+                            </div>
+                            <span class="ops-card-label">Tax</span>
+                        </div>
+                        <div class="ops-card" data-action="discount">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r=".5" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".5" fill="currentColor"/></svg>
+                            </div>
+                            <span class="ops-card-label">Discount</span>
+                        </div>
+                        <div class="ops-card" data-action="customers">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <span class="ops-card-label">Customers</span>
+                        </div>
+                        <div class="ops-card" data-action="counter">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                            </div>
+                            <span class="ops-card-label">Counter Management</span>
+                        </div>
+                        <div class="ops-card" data-action="feedback">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            </div>
+                            <span class="ops-card-label">Feedback</span>
+                        </div>
+                        <div class="ops-card" data-action="led-display">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <span class="ops-card-label">LED Display</span>
+                        </div>
+                        <div class="ops-card" data-action="inventory">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            </div>
+                            <span class="ops-card-label">Inventory</span>
+                        </div>
+                        <div class="ops-card" data-action="dual-screen">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="3" width="12" height="10" rx="1"/><rect x="10" y="11" width="12" height="10" rx="1"/></svg>
+                            </div>
+                            <span class="ops-card-label">Dual Screen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. System Settings Group -->
+                <div class="ops-section-block">
+                    <h3 class="ops-section-heading">System Settings</h3>
+                    <div class="ops-cards-grid">
+                        <div class="ops-card" data-action="user-profile">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </div>
+                            <span class="ops-card-label">Billing User Profile</span>
+                        </div>
+                        <div class="ops-card" data-action="manual-sync">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                            </div>
+                            <span class="ops-card-label">Manual Sync</span>
+                        </div>
+                        <div class="ops-card" data-action="alerts">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            </div>
+                            <span class="ops-card-label">Alerts</span>
+                        </div>
+                        <div class="ops-card" data-action="service-renewal">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+                            </div>
+                            <span class="ops-card-label">Service Renewal</span>
+                        </div>
+                        <div class="ops-card" data-action="shortcuts">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+                            </div>
+                            <span class="ops-card-label">Shortcuts</span>
+                        </div>
+                        <div class="ops-card" data-action="language">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <span class="ops-card-label">Language Profiles</span>
+                        </div>
+                        <div class="ops-card" data-action="settings">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            </div>
+                            <span class="ops-card-label">Settings</span>
+                        </div>
+                        <div class="ops-card" data-action="connect-captain">
+                            <div class="ops-card-icon">
+                                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </div>
+                            <span class="ops-card-label">Connect Captain &amp; Secondary Terminal</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= FULL SETTINGS & BACKOFFICE SCREEN ================= -->
+        <section id="view-settings" class="view-settings hidden">
+            <!-- Settings Subbar -->
+            <div class="settings-page-subbar">
+                <div class="settings-title-group">
+                    <div class="settings-page-badge">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="settings-page-heading">Settings &amp; Store Management</h2>
+                        <span class="settings-sub-meta">Spotify Outlet #R447502</span>
+                    </div>
+                </div>
+
+                <!-- Horizontal Page Navigation Tabs -->
+                <nav class="settings-main-tabs" id="settings-main-tabs">
+                    <button type="button" class="set-nav-tab active" data-tab="tab-store-config" id="btn-page-tab-store">
+                        <span class="tab-icon">⚙️</span>
+                        <span>Store &amp; Taxes</span>
+                    </button>
+                    <button type="button" class="set-nav-tab" data-tab="tab-menu-pricing" id="btn-page-tab-menu">
+                        <span class="tab-icon">🍽️</span>
+                        <span>Edit Products &amp; Prices</span>
+                    </button>
+                    <button type="button" class="set-nav-tab" data-tab="tab-receipt-setup" id="btn-page-tab-receipt">
+                        <span class="tab-icon">🧾</span>
+                        <span>Receipt &amp; Thermal Print</span>
+                    </button>
+                    <button type="button" class="set-nav-tab" data-tab="tab-users-shift" id="btn-page-tab-users">
+                        <span class="tab-icon">👥</span>
+                        <span>Cashier &amp; Shift</span>
+                    </button>
+                </nav>
+
+                <button id="btn-close-settings" class="btn-settings-close">
+                    ← Back to Billing Screen
+                </button>
+            </div>
+
+            <!-- Scrollable Page Body -->
+            <div class="settings-page-content-scroll">
+
+                <!-- TAB 1: STORE & TAXES CONFIG -->
+                <div id="tab-store-config" class="settings-tab-pane active">
+                    <div class="settings-cards-grid">
+                        <!-- Card 1: Restaurant Profile -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">🏪</div>
+                                <div>
+                                    <h3 class="settings-card-title">Restaurant Profile</h3>
+                                    <p class="settings-card-desc">Basic outlet information printed on customer receipts and bills</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="form-grid-2">
+                                    <div class="form-row">
+                                        <label>Restaurant Name *</label>
+                                        <input type="text" id="set-rest-name" class="pos-input" value="Crafty Bean">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Tagline / Motto</label>
+                                        <input type="text" id="set-tagline" class="pos-input" value="Healthy and Modern">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Outlet Code</label>
+                                        <input type="text" id="set-outlet-code" class="pos-input" value="R447502" readonly style="background:#f1f5f9; color:#64748b; font-weight:700;">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Contact Phone / WhatsApp</label>
+                                        <input type="text" id="set-phone" class="pos-input" value="810-810-3183">
+                                    </div>
+                                    <div class="form-row" style="grid-column: span 2;">
+                                        <label>Store Address</label>
+                                        <input type="text" id="set-address" class="pos-input" value="Opposite HDFC Bank, Moga Road, Shahkot (Jal.)">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>FSSAI License Number</label>
+                                        <input type="text" id="set-fssai" class="pos-input" value="12122001000123">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Customer Helpdesk</label>
+                                        <input type="text" id="set-support" class="pos-input" value="07969 223344" readonly style="background:#f1f5f9; color:#64748b;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Taxes & Surcharges -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">📊</div>
+                                <div>
+                                    <h3 class="settings-card-title">Tax &amp; Surcharge Settings</h3>
+                                    <p class="settings-card-desc">Configure GST rates, packaging fees, and billing calculations</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="form-grid-2">
+                                    <div class="form-row">
+                                        <label>GSTIN Number</label>
+                                        <input type="text" id="set-gstin" class="pos-input" value="03ILYPS9916L1ZU" style="font-weight:700; text-transform:uppercase;">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Delivery Packaging Fee (₹)</label>
+                                        <input type="number" id="set-pkg-fee" class="pos-input" value="15" step="1">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>CGST Rate (%)</label>
+                                        <div class="input-with-affix">
+                                            <input type="number" step="0.1" id="set-cgst" class="pos-input" value="2.5">
+                                            <span class="input-affix">%</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <label>SGST Rate (%)</label>
+                                        <div class="input-with-affix">
+                                            <input type="number" step="0.1" id="set-sgst" class="pos-input" value="2.5">
+                                            <span class="input-affix">%</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-row" style="grid-column: span 2;">
+                                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:#1e293b; margin-top:4px;">
+                                            <input type="checkbox" id="set-tax-inclusive" checked>
+                                            <span>Display prices inclusive of taxes on customer menu display</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Billing Preferences -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">⚙️</div>
+                                <div>
+                                    <h3 class="settings-card-title">Billing &amp; Hardware Preferences</h3>
+                                    <p class="settings-card-desc">Auto-print, drawer open, and operational defaults</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="form-grid-2">
+                                    <div class="form-row">
+                                        <label>Default Order Type</label>
+                                        <select id="set-default-order-type" class="pos-input">
+                                            <option value="dine-in" selected>Dine In</option>
+                                            <option value="delivery">Delivery</option>
+                                            <option value="pick-up">Pick Up</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Currency Format</label>
+                                        <input type="text" class="pos-input" value="₹ INR (Indian Rupee)" readonly style="background:#f1f5f9; color:#64748b;">
+                                    </div>
+                                    <div class="form-row" style="grid-column: span 2; padding: 10px 14px; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; margin: 4px 0;">
+                                        <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700; color:#14532d; font-size:13.5px;">
+                                            <input type="checkbox" id="set-silent-print" checked style="width:18px; height:18px; accent-color:#16a34a; cursor:pointer;">
+                                            <span>⚡ Silent Printing (Print Directly without Dialog Popup)</span>
+                                        </label>
+                                        <p style="margin:4px 0 0 28px; font-size:12px; color:#166534; line-height:1.3;">
+                                            When enabled, KOT tickets and Customer Bills are sent directly to the thermal printer with zero popup prompts.
+                                        </p>
+                                    </div>
+                                    <div class="form-row" style="grid-column: span 2;">
+                                        <label style="font-weight:600; color:#1e293b; margin-bottom:4px; display:block;">Target Thermal Printer</label>
+                                        <select id="set-printer-name" class="pos-input" style="font-weight:600;">
+                                            <option value="">Default System Printer</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row" style="grid-column: span 2;">
+                                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:#1e293b;">
+                                            <input type="checkbox" id="set-autoprint-kot" checked>
+                                            <span>Automatically send KOT to kitchen printer when order is saved</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-row" style="grid-column: span 2;">
+                                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:#1e293b;">
+                                            <input type="checkbox" id="set-drawer-open" checked>
+                                            <span>Pulse cash drawer on saving Cash payments</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Bar -->
+                    <div class="settings-action-bar">
+                        <span class="settings-save-tip">💡 Settings are saved live to disk and sync with your local database immediately.</span>
+                        <button id="btn-save-settings" class="btn-primary-punch btn-success-green" style="padding:10px 24px; font-size:14px;">
+                            💾 Save Store Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PRODUCT & PRICE EDITOR -->
+                <div id="tab-menu-pricing" class="settings-tab-pane hidden">
+                    <div class="settings-table-card">
+                        <!-- Toolbar -->
+                        <div class="menu-editor-toolbar">
+                            <div class="toolbar-search-wrap">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="#64748b" stroke-width="2.2" fill="none">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="menu-search-input" class="pos-input" placeholder="Search dish name or short code...">
+                            </div>
+                            <select id="menu-cat-filter" class="pos-input" style="width:260px;">
+                                <option value="all">All Categories (All Dishes)</option>
+                            </select>
+                            <div class="dietary-filter-chips" id="pricing-diet-chips">
+                                <button type="button" class="diet-chip active" data-diet="all">All Dishes</button>
+                                <button type="button" class="diet-chip" data-diet="veg">🟢 Veg</button>
+                                <button type="button" class="diet-chip" data-diet="nonveg">🔴 Non-Veg</button>
+                            </div>
+                            <div style="flex:1;"></div>
+                            <button id="btn-open-add-product" class="btn-primary-punch">+ Add New Dish</button>
+                            <button id="btn-save-all-prices" class="btn-primary-punch btn-success-green">💾 Save All Prices</button>
+                        </div>
+
+                        <!-- Full Width Products Table -->
+                        <div class="table-responsive fullpage-pricing-table-wrap">
+                            <table class="pos-data-table menu-pricing-table">
+                                <thead>
+                                    <tr>
+                                        <th style="min-width:240px;">Dish Name &amp; Description</th>
+                                        <th style="width:180px;">Category</th>
+                                        <th style="width:75px; text-align:center;">Type</th>
+                                        <th style="width:90px; text-align:center;">Code</th>
+                                        <th style="width:130px;">Base Price (₹)</th>
+                                        <th style="width:260px;">Portion Sizes (Regular / Medium)</th>
+                                        <th style="width:90px; text-align:center;">Stock</th>
+                                        <th style="width:110px; text-align:center;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="menu-pricing-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: RECEIPT & THERMAL PRINT SETUP -->
+                <div id="tab-receipt-setup" class="settings-tab-pane hidden">
+                    <div class="receipt-setup-grid">
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">🖨️</div>
+                                <div>
+                                    <h3 class="settings-card-title">Thermal Printer Configuration</h3>
+                                    <p class="settings-card-desc">Customize header, contact lines, tax details, and footer on thermal receipts</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="form-row">
+                                    <label>Header Brand Title</label>
+                                    <input type="text" id="rcpt-header-name" class="pos-input" value="Spotify">
+                                </div>
+                                <div class="form-row">
+                                    <label>Header Tagline</label>
+                                    <input type="text" id="rcpt-header-tagline" class="pos-input" value="Healthy and Modern">
+                                </div>
+                                <div class="form-row">
+                                    <label>Thermal Paper Size</label>
+                                    <div style="display:flex; gap:16px; margin-top:4px;">
+                                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                            <input type="radio" name="rcpt-paper-size" value="80mm" checked>
+                                            <strong>80mm (Standard Thermal Roll)</strong>
+                                        </label>
+                                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                            <input type="radio" name="rcpt-paper-size" value="58mm">
+                                            <strong>58mm (Compact Mobile Roll)</strong>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <label>Custom Receipt Footer Message</label>
+                                    <textarea id="rcpt-footer-note" class="pos-input" rows="2" style="resize:vertical;">Thanks</textarea>
+                                </div>
+                                <div class="form-row">
+                                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:#1e293b;">
+                                        <input type="checkbox" id="rcpt-show-upi-qr" checked>
+                                        <span>Print Dynamic UPI / BharatQR Code on every customer bill</span>
+                                    </label>
+                                </div>
+                                <div style="display:flex; gap:10px; margin-top:16px;">
+                                    <button id="btn-save-receipt-settings" class="btn-primary-punch btn-success-green">💾 Save Receipt Preferences</button>
+                                    <button id="btn-sample-print-trigger" class="btn-primary-punch">🖨️ Sample Print (Ctrl+P)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Thermal Paper Preview -->
+                        <div class="receipt-preview-card">
+                            <h4 class="receipt-preview-heading">Live Thermal Receipt Preview</h4>
+                            <div class="receipt-paper" id="receipt-preview-paper">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: CASHIER & SHIFT MANAGEMENT -->
+                <div id="tab-users-shift" class="settings-tab-pane hidden">
+                    <div class="settings-cards-grid">
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">👤</div>
+                                <div>
+                                    <h3 class="settings-card-title">Cashier Shift &amp; Profile</h3>
+                                    <p class="settings-card-desc">Active operator details and terminal assignment</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="form-grid-2">
+                                    <div class="form-row">
+                                        <label>Active Cashier</label>
+                                        <input type="text" class="pos-input" value="Simran Kaur (Head Cashier)" readonly style="background:#f1f5f9; font-weight:700;">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Terminal / Counter</label>
+                                        <input type="text" class="pos-input" value="Counter 1 (Billing Main)" readonly style="background:#f1f5f9;">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Shift Started</label>
+                                        <input type="text" id="shift-start-time" class="pos-input" value="Today at 10:00 AM" readonly style="background:#f1f5f9;">
+                                    </div>
+                                    <div class="form-row">
+                                        <label>Core License</label>
+                                        <input type="text" class="pos-input" value="Petpooja Restaurant v129.0.1 (Active)" readonly style="background:#f1f5f9; color:#16a34a; font-weight:700;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">💵</div>
+                                <div>
+                                    <h3 class="settings-card-title">Cash Till Reconciliation</h3>
+                                    <p class="settings-card-desc">Real-time cash in drawer balance</p>
+                                </div>
+                            </div>
+                            <div class="settings-card-body">
+                                <div class="cash-stat-card">
+                                    <span>Opening Cash Float:</span>
+                                    <strong id="shift-open-cash">₹2,500.00</strong>
+                                </div>
+                                <div class="cash-stat-card green-card">
+                                    <span>Cash Sales Today:</span>
+                                    <strong id="shift-cash-sales">₹0.00</strong>
+                                </div>
+                                <div class="cash-stat-card red-card">
+                                    <span>Expenses Paid:</span>
+                                    <strong id="shift-expenses">₹0.00</strong>
+                                </div>
+                                <div class="cash-stat-card highlight-card">
+                                    <span>Expected Cash in Till:</span>
+                                    <strong id="shift-current-cash">₹2,500.00</strong>
+                                </div>
+                                <div style="display:flex; gap:10px; margin-top:14px;">
+                                    <button class="btn-primary-punch" id="btn-shift-topup">+ Float Top-Up</button>
+                                    <button class="btn-primary-punch" id="btn-shift-withdraw">- Cash Drop / Payout</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= FULL SALES & REVENUE ANALYTICS SCREEN ================= -->
+        <section id="view-analytics" class="view-analytics" style="display:block !important;">
+            <!-- Analytics Subbar -->
+            <div class="analytics-page-subbar">
+                <!-- Row 1: Title and Actions -->
+                <div class="analytics-subbar-top-row">
+                    <div class="analytics-title-group">
+                        <div class="analytics-page-badge">
+                            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="analytics-page-heading">Sales Analytics &amp; Reports</h2>
+                            <span class="analytics-sub-meta">Outlet #R447502 • Real-Time Business Intelligence</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-subbar-actions">
+                        <button type="button" id="btn-export-monthly-pdf" class="btn-analytics-action" title="Export Full Month Day-by-Day PDF Report" style="background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff; border-color: #1e40af; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                            📄 Get Monthly PDF
+                        </button>
+                        <button type="button" id="btn-print-analytics" class="btn-analytics-action" title="Print Sales Summary Report">
+                            🖨️ Print Report
+                        </button>
+                        <button type="button" id="btn-export-sales-csv" class="btn-analytics-action" title="Export Sales Records to CSV">
+                            📥 Export CSV
+                        </button>
+                        <button type="button" id="btn-close-analytics" class="btn-analytics-close">
+                            ← Back to Billing Screen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 2: Filter Toolbar (Pills on Left, Date Pickers on Right) -->
+                <div class="analytics-subbar-filter-row">
+                    <div class="analytics-period-filters" id="analytics-period-filters">
+                        <button type="button" class="analytics-pill active" data-period="today">Today</button>
+                        <button type="button" class="analytics-pill" data-period="yesterday">Yesterday</button>
+                        <button type="button" class="analytics-pill" data-period="7days">Last 7 Days</button>
+                        <button type="button" class="analytics-pill" data-period="30days">Last 30 Days</button>
+                        <button type="button" class="analytics-pill" data-period="this_month">This Month</button>
+                        <button type="button" class="analytics-pill" data-period="this_year">This Year</button>
+                        <button type="button" class="analytics-pill" data-period="all_time">All Time</button>
+                    </div>
+
+                    <div class="analytics-custom-controls">
+                        <!-- Specific Day -->
+                        <div class="analytics-input-group" title="Select a specific calendar day">
+                            <span class="analytics-group-label">Day:</span>
+                            <input type="date" id="analytics-filter-date" class="analytics-date-picker">
+                        </div>
+
+                        <!-- Specific Month -->
+                        <div class="analytics-input-group" title="Select a specific month">
+                            <span class="analytics-group-label">Month:</span>
+                            <input type="month" id="analytics-filter-month" class="analytics-date-picker">
+                        </div>
+
+                        <!-- Specific Year -->
+                        <div class="analytics-input-group" title="Select a specific year">
+                            <span class="analytics-group-label">Year:</span>
+                            <select id="analytics-filter-year" class="analytics-year-picker">
+                                <option value="">Year</option>
+                                <option value="2027">2027</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                            </select>
+                        </div>
+
+                        <!-- Custom Date Range -->
+                        <div class="analytics-input-group" title="Filter by date range">
+                            <span class="analytics-group-label">Range:</span>
+                            <input type="date" id="analytics-range-from" class="analytics-range-picker" placeholder="From">
+                            <span style="color:#94a3b8; font-weight:700;">→</span>
+                            <input type="date" id="analytics-range-to" class="analytics-range-picker" placeholder="To">
+                            <button type="button" id="btn-apply-analytics-range" class="btn-analytics-apply-sm">Apply</button>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <button type="button" id="btn-reset-analytics-filters" class="btn-analytics-reset-sm" title="Reset filter to Today">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="analytics-page-content-scroll">
+
+                <!-- 1. EXECUTIVE KPI SUMMARY METRICS (8 CARDS) -->
+                <div class="analytics-kpi-grid">
+                    <div class="analytics-kpi-card highlight-blue">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">Total Net Revenue</span>
+                            <span class="kpi-badge-trend" id="kpi-period-badge">Selected Period</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-period-sales">₹0.00</div>
+                        <div class="kpi-subtext" id="kpi-period-subtext">Gross bill collections</div>
+                    </div>
+
+                    <div class="analytics-kpi-card">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">Day Revenue (Today)</span>
+                            <span class="kpi-icon-mini">☀️</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-today-sales">₹0.00</div>
+                        <div class="kpi-subtext" id="kpi-today-orders-count">0 orders today</div>
+                    </div>
+
+                    <div class="analytics-kpi-card">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">Last 7 Days Revenue</span>
+                            <span class="kpi-icon-mini">📆</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-7days-sales">₹0.00</div>
+                        <div class="kpi-subtext" id="kpi-7days-orders-count">0 orders in 7 days</div>
+                    </div>
+
+                    <div class="analytics-kpi-card">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">Last 30 Days Revenue</span>
+                            <span class="kpi-icon-mini">🗓️</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-30days-sales">₹0.00</div>
+                        <div class="kpi-subtext" id="kpi-30days-orders-count">0 orders in 30 days</div>
+                    </div>
+
+                    <div class="analytics-kpi-card">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">Total Orders Count</span>
+                            <span class="kpi-icon-mini">🧾</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-orders-count">0</div>
+                        <div class="kpi-subtext" id="kpi-orders-channels">Dine In / Delivery / Pickup</div>
+                    </div>
+
+                    <div class="analytics-kpi-card">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">Average Order Value (AOV)</span>
+                            <span class="kpi-icon-mini">🎯</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-aov">₹0.00</div>
+                        <div class="kpi-subtext">Average ticket spend per customer</div>
+                    </div>
+
+                    <div class="analytics-kpi-card">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">GST Collected</span>
+                            <span class="kpi-icon-mini">🏛️</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-gst-collected">₹0.00</div>
+                        <div class="kpi-subtext" id="kpi-gst-split">CGST 2.5% + SGST 2.5%</div>
+                    </div>
+
+                    <div class="analytics-kpi-card highlight-gold">
+                        <div class="kpi-card-header">
+                            <span class="kpi-label">#1 Top Selling Dish</span>
+                            <span class="kpi-icon-mini">👑</span>
+                        </div>
+                        <div class="kpi-value-main" id="kpi-top-dish" style="font-size:16px; line-height:1.2;">Loading...</div>
+                        <div class="kpi-subtext" id="kpi-top-dish-qty">0 portions sold</div>
+                    </div>
+                </div>
+
+                <!-- 2. CHARTS SECTION: TREND GRAPH & CATEGORY REVENUE DONUT -->
+                <div class="analytics-charts-grid">
+                    <!-- Graph Card: Sales Revenue Trend -->
+                    <div class="analytics-card chart-card-wide">
+                        <div class="analytics-card-header">
+                            <div>
+                                <h3 class="analytics-card-title">📈 Sales &amp; Revenue Trend Graph</h3>
+                                <p class="analytics-card-desc" id="trend-graph-subtext">Revenue performance over the selected timeframe</p>
+                            </div>
+                            <div class="chart-toggle-group">
+                                <button type="button" class="chart-toggle-btn active" id="btn-chart-metric-revenue">Revenue (₹)</button>
+                                <button type="button" class="chart-toggle-btn" id="btn-chart-metric-orders">Orders Count</button>
+                            </div>
+                        </div>
+                        <div class="analytics-card-body chart-svg-container" id="sales-trend-container">
+                            <svg id="sales-trend-svg" class="responsive-svg-chart" viewBox="0 0 760 280">
+                                <!-- Rendered dynamically via JS -->
+                            </svg>
+                            <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pie / Donut Card: Category Revenue Share -->
+                    <div class="analytics-card chart-card-narrow">
+                        <div class="analytics-card-header">
+                            <div>
+                                <h3 class="analytics-card-title">🥧 Revenue Share by Category</h3>
+                                <p class="analytics-card-desc">Contribution of each food category</p>
+                            </div>
+                        </div>
+                        <div class="analytics-card-body pie-chart-layout">
+                            <div class="donut-chart-wrap">
+                                <svg id="category-pie-svg" viewBox="0 0 200 200" width="180" height="180">
+                                    <!-- Dynamic donut arcs -->
+                                </svg>
+                                <div class="donut-center-info" id="donut-center-info">
+                                    <span class="donut-center-val" id="donut-center-val">₹0</span>
+                                    <span class="donut-center-label">Total</span>
+                                </div>
+                            </div>
+                            <div class="category-pie-legend" id="category-pie-legend">
+                                <!-- Legend rows -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. PAYMENT MODES & CHANNELS ROW -->
+                <div class="analytics-dual-cards-grid">
+                    <!-- Payment Modes Card -->
+                    <div class="analytics-card">
+                        <div class="analytics-card-header">
+                            <div>
+                                <h3 class="analytics-card-title">💳 Payment Modes Breakdown</h3>
+                                <p class="analytics-card-desc">Collections across Cash, UPI, Card &amp; Online Aggregators</p>
+                            </div>
+                        </div>
+                        <div class="analytics-card-body">
+                            <div class="payment-modes-list" id="payment-modes-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Channels (Dine In vs Delivery vs Pick Up) -->
+                    <div class="analytics-card">
+                        <div class="analytics-card-header">
+                            <div>
+                                <h3 class="analytics-card-title">🍽️ Order Channels &amp; Dining Types</h3>
+                                <p class="analytics-card-desc">Revenue split across Dine-In tables, Delivery, and Takeaway</p>
+                            </div>
+                        </div>
+                        <div class="analytics-card-body">
+                            <div class="order-channels-list" id="order-channels-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. RANK-WISE MOST SELLING DISHES (LEADERBOARD) -->
+                <div class="analytics-card">
+                    <div class="analytics-card-header" style="flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <h3 class="analytics-card-title">🏆 Rank-Wise Most Selling Items (Leaderboard)</h3>
+                            <p class="analytics-card-desc">Detailed item-wise quantity sold, revenue generated, and % contribution</p>
+                        </div>
+                        <div class="leaderboard-filters">
+                            <input type="text" id="analytics-item-search" class="pos-input" placeholder="Search dish..." style="width:200px;">
+                            <select id="analytics-rank-cat-filter" class="pos-input" style="width:220px;">
+                                <option value="all">All Categories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="analytics-card-body" style="padding:0;">
+                        <div class="table-responsive rank-table-scroll-wrap">
+                            <table class="pos-data-table analytics-rank-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:85px; text-align:center;">Rank</th>
+                                        <th style="min-width:260px;">Dish Name &amp; Dietary</th>
+                                        <th style="width:180px;">Category</th>
+                                        <th style="width:130px; text-align:right;">Units Sold</th>
+                                        <th style="width:130px; text-align:right;">Avg Price (₹)</th>
+                                        <th style="width:150px; text-align:right;">Total Revenue (₹)</th>
+                                        <th style="width:160px;">Revenue Share (%)</th>
+                                        <th style="width:90px; text-align:center;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rank-items-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. MONTH-BY-MONTH HISTORICAL PERFORMANCE TABLE -->
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3 class="analytics-card-title">📅 Monthly Sales &amp; Revenue Breakdown (Data by Month)</h3>
+                            <p class="analytics-card-desc">Comparative monthly performance, ticket size, taxes, and growth</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card-body" style="padding:0;">
+                        <div class="table-responsive">
+                            <table class="pos-data-table monthly-summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th style="text-align:right;">Net Revenue (₹)</th>
+                                        <th style="text-align:center;">Total Orders</th>
+                                        <th style="text-align:right;">Avg Order Value (AOV)</th>
+                                        <th style="text-align:right;">Cash Sales</th>
+                                        <th style="text-align:right;">Digital / UPI Sales</th>
+                                        <th style="text-align:right;">GST (CGST+SGST)</th>
+                                        <th>Top Category</th>
+                                        <th style="text-align:center;">Growth</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthly-summary-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. HOURLY PEAK RUSH DISTRIBUTION -->
+                <div class="analytics-card">
+                    <div class="analytics-card-header">
+                        <div>
+                            <h3 class="analytics-card-title">⚡ Peak Customer Rush &amp; Hourly Heatmap</h3>
+                            <p class="analytics-card-desc">Order frequency and kitchen load throughout opening hours (11:00 AM - 11:00 PM)</p>
+                        </div>
+                    </div>
+                    <div class="analytics-card-body">
+                        <div class="hourly-bars-container" id="hourly-bars-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= FULL RECENT ORDERS & REPRINT SCREEN ================= -->
+        <section id="view-recent-orders" class="view-recent-orders hidden">
+            <!-- Recent Orders Subbar -->
+            <div class="recent-page-subbar">
+                <div class="recent-title-group">
+                    <div class="recent-page-badge">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                            <rect x="2" y="3" width="20" height="18" rx="2"></rect>
+                            <line x1="8" y1="7" x2="16" y2="7"></line>
+                            <line x1="8" y1="11" x2="16" y2="11"></line>
+                            <line x1="8" y1="15" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="recent-page-heading">Recent Orders &amp; Bills</h2>
+                        <span class="recent-sub-meta">Live order history with instant thermal KOT &amp; Bill reprint actions</span>
+                    </div>
+                </div>
+
+                <div class="recent-subbar-actions">
+                    <div class="recent-filter-tabs" id="recent-filter-tabs">
+                        <button type="button" class="recent-pill active" data-filter="all">All Orders</button>
+                        <button type="button" class="recent-pill" data-filter="dine-in">Dine In</button>
+                        <button type="button" class="recent-pill" data-filter="delivery">Delivery</button>
+                        <button type="button" class="recent-pill" data-filter="pick-up">Pick Up</button>
+                        <button type="button" class="recent-pill" data-filter="paid">Paid</button>
+                        <button type="button" class="recent-pill" data-filter="unpaid">Unpaid</button>
+                    </div>
+
+                    <div class="recent-search-wrap">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="#64748b" stroke-width="2.2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="input-recent-search" placeholder="Search Bill No (e.g. 6606) or Table...">
+                    </div>
+
+                    <button type="button" id="btn-clear-all-orders" class="btn-clear-history" title="Permanently delete all orders from history">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                        <span>Clear History</span>
+                    </button>
+
+                    <button type="button" id="btn-close-recent-orders" class="btn-back-pos">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>Back to Billing (Esc)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Cards Grid Container -->
+            <div class="recent-orders-content">
+                <div id="recent-orders-cards-grid" class="recent-cards-grid">
+                    <!-- Populated dynamically -->
+                </div>
+                <div id="recent-orders-empty" class="recent-empty hidden">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Orders Found</h3>
+                    <p>There are no orders matching your current filter or search criteria.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MODALS & OVERLAYS ================= -->
+
+        <!-- 1. PRODUCT VARIANT / ADD-ON MODAL -->
+        <div id="modal-variants" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-variant-box">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3 id="variant-item-title">Item Name</h3>
+                        <p id="variant-item-desc" class="modal-subtext">Select size and add-ons</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-variants">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <!-- Size / Portion Selection -->
+                    <div class="modal-group" id="variant-size-group">
+                        <label class="group-label">Choose Size / Portion</label>
+                        <div class="variant-size-options" id="variant-size-options"></div>
+                    </div>
+
+                    <!-- Add-ons Selection -->
+                    <div class="modal-group" id="variant-addon-group">
+                        <label class="group-label">Extra Add-ons (Optional)</label>
+                        <div class="variant-addon-options" id="variant-addon-options"></div>
+                    </div>
+
+                    <!-- Special Cooking Instructions -->
+                    <div class="modal-group">
+                        <label class="group-label">Special Cooking Instruction</label>
+                        <input type="text" id="variant-item-note" class="pos-input" placeholder="e.g. Less spicy, extra crisp, no onion">
+                    </div>
+                </div>
+                <div class="pos-modal-footer">
+                    <div class="variant-footer-total">
+                        <span>Total:</span>
+                        <strong id="variant-calc-total">₹0.00</strong>
+                    </div>
+                    <button id="btn-confirm-add-cart" class="btn-primary-punch">
+                        Add to Order (Enter)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1b. OPEN ITEM / CUSTOM DISH MODAL (Default ₹1) -->
+        <div id="modal-open-item" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box" style="max-width: 460px; width: 100%;">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3 class="modal-title">Custom Open Item</h3>
+                        <p class="modal-subtext">Add custom dish with flexible pricing (Default ₹1)</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-open-item">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="pos-form-group">
+                        <label for="open-item-name" style="font-weight:600; font-size:13px; color:#1e293b; display:block; margin-bottom:5px;">Item Name / Description *</label>
+                        <input type="text" id="open-item-name" class="pos-input" value="Custom Item" placeholder="e.g. Special Coffee, Extra Cheese Dip">
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 12px;">
+                        <div class="pos-form-group" style="flex: 1;">
+                            <label for="open-item-price" style="font-weight:600; font-size:13px; color:#1e293b; display:block; margin-bottom:5px;">Price (₹) *</label>
+                            <input type="number" id="open-item-price" class="pos-input" value="1" min="1" step="1">
+                        </div>
+                        <div class="pos-form-group" style="width: 120px;">
+                            <label for="open-item-qty" style="font-weight:600; font-size:13px; color:#1e293b; display:block; margin-bottom:5px;">Quantity *</label>
+                            <input type="number" id="open-item-qty" class="pos-input" value="1" min="1" step="1">
+                        </div>
+                    </div>
+                    <div class="pos-form-group" style="margin-top: 12px;">
+                        <label style="font-weight:600; font-size:13px; color:#1e293b; display:block; margin-bottom: 6px;">Food Category</label>
+                        <div style="display:flex; gap:16px;">
+                            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; font-size:13px;">
+                                <input type="radio" name="open-item-type" value="veg" id="open-item-veg" checked>
+                                <span style="color:#16a34a;">🟢 Veg</span>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; font-size:13px;">
+                                <input type="radio" name="open-item-type" value="nonveg" id="open-item-nonveg">
+                                <span style="color:#dc2626;">🔴 Non-Veg</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="pos-form-group" style="margin-top: 12px;">
+                        <label for="open-item-notes" style="font-weight:600; font-size:13px; color:#1e293b; display:block; margin-bottom:5px;">Special Kitchen Instruction (Optional)</label>
+                        <input type="text" id="open-item-notes" class="pos-input" placeholder="e.g. Less spicy, extra sauce">
+                    </div>
+                </div>
+                <div class="pos-modal-footer" style="display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-top:1px solid #e2e8f0; background:#f8fafc;">
+                    <div style="font-size:15px; font-weight:700; color:#0f172a;" id="open-item-calc-total">
+                        Total: ₹1.00
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn-modal-cancel" id="btn-cancel-open-item" data-close="modal-open-item">Cancel (Esc)</button>
+                        <button type="button" class="btn-primary-punch" id="btn-confirm-open-item" style="background:#0284c7; color:#fff; font-weight:700; padding:8px 20px; border-radius:6px; border:none; cursor:pointer;">Add to Bill (Enter)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CUSTOMER SELECTOR / CRM MODAL -->
+        <div id="modal-customer" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box">
+                <div class="pos-modal-header">
+                    <h3>Customer CRM &amp; Loyalty</h3>
+                    <button class="modal-close-btn" data-close="modal-customer">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="form-row">
+                        <label>Phone Number (Search / Add)</label>
+                        <input type="tel" id="cust-phone-input" class="pos-input" placeholder="Enter 10 digit mobile">
+                    </div>
+                    <div class="form-row">
+                        <label>Customer Name</label>
+                        <input type="text" id="cust-name-input" class="pos-input" placeholder="Full name">
+                    </div>
+                    <div class="form-row">
+                        <label>Delivery Address</label>
+                        <textarea id="cust-address-input" class="pos-input" rows="2" placeholder="House/Flat #, Landmark, Shahkot"></textarea>
+                    </div>
+                    <div id="cust-loyalty-badge" class="cust-loyalty-info hidden">
+                        <span>Visits: <strong id="cust-visits">0</strong></span>
+                        <span>Total Spend: <strong id="cust-spend">₹0</strong></span>
+                        <span>Loyalty Points: <strong id="cust-points">0</strong></span>
+                    </div>
+                </div>
+                <div class="pos-modal-footer">
+                    <button class="btn-secondary" data-close="modal-customer">Cancel</button>
+                    <button id="btn-save-customer" class="btn-primary-punch">Attach to Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOLD ORDER NAME MODAL -->
+        <div id="modal-hold-name" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box" style="max-width: 440px; width: 100%;">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3 class="modal-title">Hold Order</h3>
+                        <p class="modal-subtext">Enter a reference or customer name to hold this order</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-hold-name">&times;</button>
+                </div>
+                <div class="pos-modal-body" style="padding: 20px;">
+                    <div class="form-row">
+                        <label for="input-hold-name" style="font-weight: 700; font-size: 13.5px; color: #1e293b; display: block; margin-bottom: 8px;">Order Reference / Name</label>
+                        <input type="text" id="input-hold-name" class="pos-input" style="font-size: 15px; font-weight: 600;" placeholder="e.g. Aman Sharma, Party, Parcel..." autocomplete="off">
+                    </div>
+                    <div id="hold-order-items-preview" style="margin-top: 12px; font-size: 12.5px; color: #64748b; background: #f8fafc; padding: 10px 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    </div>
+                </div>
+                <div class="pos-modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #f8fafc;">
+                    <button type="button" class="btn-secondary" id="btn-cancel-hold-name" data-close="modal-hold-name">Cancel (Esc)</button>
+                    <button type="button" class="btn-primary-punch" id="btn-confirm-hold-name" style="background: #0284c7; color: #fff; font-weight: 700; padding: 9px 22px; border-radius: 6px; border: none; cursor: pointer;">Put on Hold (Enter)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3b. MONTHLY SALES PDF EXPORT MODAL -->
+        <div id="modal-monthly-pdf-picker" class="pos-modal-overlay" style="display:flex !important;">
+            <div class="pos-modal-box" style="max-width: 440px; width: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.35);">
+                <div class="pos-modal-header" style="border-bottom: 1px solid #e5e7eb; padding: 16px 20px; display:flex; justify-content:space-between; align-items:flex-start;">
+                    <div>
+                        <h3 class="modal-title" style="font-size: 1.15rem; font-weight: 700; color: #111827; margin: 0;">📄 Export Monthly Sales PDF</h3>
+                        <p class="modal-subtext" style="font-size: 0.82rem; color: #6b7280; margin: 4px 0 0 0;">Select month and year to download full day-by-day sales report (1st to 31st).</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-monthly-pdf-picker" style="font-size:1.5rem; background:none; border:none; cursor:pointer; color:#6b7280;">&times;</button>
+                </div>
+                <div class="pos-modal-body" style="padding: 20px;">
+                    <div style="display: flex; gap: 14px; margin-bottom: 16px;">
+                        <div style="flex: 1.3;">
+                            <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 6px;">Select Month</label>
+                            <select id="monthly-pdf-month" class="pos-input" style="width: 100%; height: 42px; border-radius: 8px; border: 1.5px solid #d1d5db; padding: 0 10px; font-size: 0.92rem; font-weight: 600; color:#111827; background:#fff;">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 6px;">Select Year</label>
+                            <select id="monthly-pdf-year" class="pos-input" style="width: 100%; height: 42px; border-radius: 8px; border: 1.5px solid #d1d5db; padding: 0 10px; font-size: 0.92rem; font-weight: 600; color:#111827; background:#fff;">
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="monthly-pdf-preview-box" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 12px; font-size: 0.85rem; color: #334155; line-height:1.4;">
+                        <span id="monthly-pdf-preview-text">Ready to export.</span>
+                    </div>
+                </div>
+                <div class="pos-modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #e5e7eb; padding: 14px 20px;">
+                    <button type="button" class="btn btn-secondary" data-close="modal-monthly-pdf-picker" style="padding: 8px 16px; border-radius: 8px; font-weight:600; background:#f3f4f6; color:#374151; border:1px solid #d1d5db; cursor:pointer;">Cancel</button>
+                    <button type="button" id="btn-confirm-monthly-pdf" class="btn btn-primary" style="background: #2563eb; color: #fff; padding: 8px 20px; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; border:none; cursor:pointer;">
+                        ⬇️ Download / Print PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. HELD ORDERS MODAL -->
+        <div id="modal-held-bills" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-lg">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Held Orders</h3>
+                        <p class="modal-subtext">View, resume, or delete orders currently on hold</p>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <button type="button" id="btn-clear-all-held" class="btn-clear-history" style="padding:6px 12px; font-size:11px; background:#ef4444; color:#fff; border:none; border-radius:6px; cursor:pointer;" title="Delete all held orders">Clear All Held Orders</button>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-held-bills">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="held-bills-list" id="held-bills-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. ORDERS & INVOICES MODAL -->
+        <div id="modal-orders-list" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-xl">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Order Settlement &amp; Invoice History</h3>
+                        <p class="modal-subtext">Daily Register</p>
+                    </div>
+                    <div class="orders-filter-row" style="display:flex; align-items:center; gap:8px;">
+                        <input type="text" id="order-search-input" class="pos-input search-sm" placeholder="Search Bill # or Mobile">
+                        <button type="button" id="btn-clear-orders-modal" class="btn-clear-history" style="padding:6px 12px; font-size:11px;" title="Permanently delete all orders">Clear All Orders</button>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-orders-list">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="table-responsive">
+                        <table class="pos-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Bill No</th>
+                                    <th>Date/Time</th>
+                                    <th>Table / Type</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. KITCHEN ORDER TICKETS (KOT) DISPLAY / KDS -->
+        <div id="modal-kots" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-xl">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Kitchen Display System (KDS) &amp; Live KOTs</h3>
+                        <p class="modal-subtext">Track cooking progress in real-time</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-kots">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="kds-grid" id="kds-cards-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. ONLINE ORDERS AGGREGATOR (SWIGGY & ZOMATO) -->
+        <div id="modal-online-orders" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-lg">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Swiggy &amp; Zomato Aggregator</h3>
+                        <p class="modal-subtext">Delivery Channels</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-online-orders">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="online-orders-list" id="online-orders-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. MENU ITEM ON/OFF (QUICK 86 TOGGLE) -->
+        <div id="modal-item-toggle" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-lg">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Menu Item In Stock / Out of Stock (86)</h3>
+                        <p class="modal-subtext">Instantly disable items when ingredients run out</p>
+                    </div>
+                    <input type="text" id="toggle-filter-input" class="pos-input search-sm" placeholder="Filter items...">
+                    <button class="modal-close-btn" data-close="modal-item-toggle">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="items-toggle-grid" id="items-toggle-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. CASH FLOW & PETTY CASH DRAWER -->
+        <div id="modal-cash-flow" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box">
+                <div class="pos-modal-header">
+                    <h3>Cash Register Drawer Reconciliation</h3>
+                    <button class="modal-close-btn" data-close="modal-cash-flow">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="cash-stat-card">
+                        <span>Opening Cash Float:</span>
+                        <strong id="cf-open-cash">₹2,500.00</strong>
+                    </div>
+                    <div class="cash-stat-card green-card">
+                        <span>Cash Sales Today:</span>
+                        <strong id="cf-cash-sales">₹0.00</strong>
+                    </div>
+                    <div class="cash-stat-card red-card">
+                        <span>Cash Expenses Paid:</span>
+                        <strong id="cf-expenses">₹0.00</strong>
+                    </div>
+                    <div class="cash-stat-card highlight-card">
+                        <span>Expected Cash in Till:</span>
+                        <strong id="cf-current-cash">₹2,500.00</strong>
+                    </div>
+                </div>
+                <div class="pos-modal-footer">
+                    <button class="btn-primary-punch" data-close="modal-cash-flow">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. DAILY EXPENSE TRACKER -->
+        <div id="modal-expense" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-lg">
+                <div class="pos-modal-header">
+                    <h3>Daily Petty Cash Expenses</h3>
+                    <button class="modal-close-btn" data-close="modal-expense">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="expense-entry-form">
+                        <select id="exp-category" class="pos-input">
+                            <option value="Dairy & Milk">Dairy &amp; Milk</option>
+                            <option value="Vegetables">Vegetables &amp; Fresh Produce</option>
+                            <option value="Meat & Poultry">Meat &amp; Poultry</option>
+                            <option value="Gas Cylinder">Gas / LPG Cylinder</option>
+                            <option value="Packaging Supplies">Packaging Containers &amp; Bags</option>
+                            <option value="Staff Wages">Staff Daily Wages</option>
+                            <option value="Maintenance">Maintenance &amp; Repairs</option>
+                        </select>
+                        <input type="text" id="exp-desc" class="pos-input" placeholder="Expense description">
+                        <input type="number" id="exp-amount" class="pos-input" placeholder="Amount ₹">
+                        <button id="btn-add-expense" class="btn-primary-punch">+ Add Expense</button>
+                    </div>
+                    <div class="table-responsive" style="margin-top:14px;">
+                        <table class="pos-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Paid Via</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-table-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. INVENTORY STOCK TRACKER -->
+        <div id="modal-inventory" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-lg">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Raw Materials &amp; Ingredient Inventory</h3>
+                        <p class="modal-subtext">Automatic low-stock alerting</p>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-inventory">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="table-responsive">
+                        <table class="pos-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Current Stock</th>
+                                    <th>Min Threshold</th>
+                                    <th>Unit Cost</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. THERMAL RECEIPT PRINT PREVIEW (80MM / 58MM) -->
+        <div id="modal-print-bill" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-receipt-box">
+                <div class="pos-modal-header">
+                    <h3>Thermal Receipt Print Preview</h3>
+                    <div class="print-tools">
+                        <button id="btn-trigger-print" class="btn-primary-punch">🖨️ Print Receipt (Ctrl+P)</button>
+                    </div>
+                    <button class="modal-close-btn" data-close="modal-print-bill">&times;</button>
+                </div>
+                <div class="pos-modal-body receipt-scrollable">
+                    <div class="receipt-paper" id="receipt-paper-content">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. ADD NEW PRODUCT MODAL -->
+        <div id="modal-add-product" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box">
+                <div class="pos-modal-header">
+                    <h3>Add New Dish to Menu</h3>
+                    <button class="modal-close-btn" data-close="modal-add-product">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="form-row">
+                        <label>Dish Name *</label>
+                        <input type="text" id="new-prod-name" class="pos-input" placeholder="e.g. Cheese Burst Paneer Garlic Bread">
+                    </div>
+                    <div class="form-row">
+                        <label>Category *</label>
+                        <select id="new-prod-cat" class="pos-input"></select>
+                    </div>
+                    <div class="form-row">
+                        <label>Food Type *</label>
+                        <div style="display:flex; gap:16px; margin-top:4px;">
+                            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                <input type="radio" name="new-prod-type" value="veg" checked>
+                                <span class="dot-veg-nonveg veg"></span>
+                                <strong>Veg</strong>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                                <input type="radio" name="new-prod-type" value="nonveg">
+                                <span class="dot-veg-nonveg nonveg"></span>
+                                <strong>Non-Veg</strong>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-grid-2" style="margin-top:10px;">
+                        <div class="form-row">
+                            <label>Short Code</label>
+                            <input type="text" id="new-prod-code" class="pos-input" placeholder="e.g. CBPGB">
+                        </div>
+                        <div class="form-row">
+                            <label>Base Price (₹) *</label>
+                            <input type="number" id="new-prod-price" class="pos-input" placeholder="150" step="1">
+                        </div>
+                    </div>
+                    <div class="form-row" style="margin-top:10px;">
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="new-prod-has-variants">
+                            <span>Has Regular &amp; Medium Portion Sizes?</span>
+                        </label>
+                    </div>
+                    <div id="new-prod-variants-wrap" class="form-grid-2 hidden" style="margin-top:6px; background:#f8fafc; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+                        <div class="form-row">
+                            <label>Regular Price (₹)</label>
+                            <input type="number" id="new-prod-reg-price" class="pos-input" placeholder="150">
+                        </div>
+                        <div class="form-row">
+                            <label>Medium Price (₹)</label>
+                            <input type="number" id="new-prod-med-price" class="pos-input" placeholder="280">
+                        </div>
+                    </div>
+                    <div class="form-row" style="margin-top:10px;">
+                        <label>Description / Toppings (Optional)</label>
+                        <input type="text" id="new-prod-desc" class="pos-input" placeholder="e.g. Fresh paneer, capsicum, extra cheese">
+                    </div>
+                </div>
+                <div class="pos-modal-footer">
+                    <button class="btn-secondary" data-close="modal-add-product">Cancel</button>
+                    <button id="btn-save-new-product" class="btn-primary-punch">Add Dish to Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. KEYBOARD SHORTCUTS MODAL -->
+        <div id="modal-shortcuts" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box">
+                <div class="pos-modal-header">
+                    <h3>Keyboard Shortcuts</h3>
+                    <button class="modal-close-btn" data-close="modal-shortcuts">&times;</button>
+                </div>
+                <div class="pos-modal-body">
+                    <div class="shortcut-list">
+                        <div class="sc-item"><kbd>F1</kbd><span>New Order</span></div>
+                        <div class="sc-item"><kbd>F2</kbd><span>Focus Item Search</span></div>
+                        <div class="sc-item"><kbd>F3</kbd><span>Hold Order</span></div>
+                        <div class="sc-item"><kbd>F4</kbd><span>Select Cash Payment</span></div>
+                        <div class="sc-item"><kbd>F8</kbd><span>Send KOT</span></div>
+                        <div class="sc-item"><kbd>F9</kbd><span>Save &amp; Print Bill</span></div>
+                        <div class="sc-item"><kbd>Esc</kbd><span>Close Active Modal</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. INSTALL / DOWNLOAD WEB APP TO PC MODAL -->
+        <div id="modal-install-app" class="pos-modal-overlay hidden">
+            <div class="pos-modal-box modal-install-box">
+                <div class="pos-modal-header">
+                    <div>
+                        <h3>Install Spotify on Your PC</h3>
+                        <div class="modal-subtext">Run as a native desktop application with full offline support</div>
+                    </div>
+                    <button class="modal-close-btn" id="btn-close-install-modal" data-close="modal-install-app">&times;</button>
+                </div>
+                <div class="pos-modal-body" style="padding: 24px;">
+                    <div class="install-options-grid">
+                        <!-- Option 1: 1-Click Desktop PWA Install -->
+                        <div class="install-card highlight-card">
+                            <div class="install-card-badge">RECOMMENDED</div>
+                            <div class="install-card-icon">⚡</div>
+                            <h4>1-Click Desktop App (PWA)</h4>
+                            <p>Installs directly to your Windows desktop and Start Menu. Opens in its own window without browser tabs or borders. Runs 100% offline!</p>
+                            <button id="btn-trigger-pwa-install" class="btn-primary-punch" style="width: 100%; justify-content: center; margin-top: 14px;">
+                                💻 Install App to PC
+                            </button>
+                            <div id="pwa-status-hint" style="font-size: 11.5px; color: #64748b; margin-top: 8px; text-align: center;">
+                                Click above to prompt Windows desktop install
+                            </div>
+                        </div>
+
+                        <!-- Option 2: 1-Click Direct Installer (.EXE) -->
+                        <div class="install-card">
+                            <div class="install-card-icon">🚀</div>
+                            <h4>1-Click Direct Installer (.exe)</h4>
+                            <p>Single-file executable (<strong>Install_Spotify.exe</strong>). Just double-click to install and launch directly on any Windows PC. <strong>Zero zip extraction needed!</strong></p>
+                            <a href="/Install_Spotify.exe" id="link-download-offline-exe" download="Install_Spotify.exe" class="btn-primary-punch" style="width: 100%; text-align: center; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; padding: 12px 18px; margin-top: 14px; font-weight: 700; border-radius: 8px;">
+                                🚀 Download Installer (.EXE)
+                            </a>
+                            <div style="font-size: 11.5px; color: #64748b; margin-top: 8px; text-align: center;">
+                                536 KB • No extraction needed • <a href="/download-offline-package" style="color: #2563eb; text-decoration: underline;" download="Spotify_Web_Offline.zip">or download .ZIP</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Browser Menu Guide -->
+                    <div class="install-browser-guide" style="margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px;">
+                        <div style="font-weight: 700; font-size: 13px; color: #1e293b; margin-bottom: 6px;">💡 How to Install via Chrome or Microsoft Edge:</div>
+                        <ol style="margin-left: 20px; font-size: 12px; color: #475569; line-height: 1.6;">
+                            <li>In the browser address bar (top right), click the <strong>Install icon (💻 or ⊕)</strong>.</li>
+                            <li>Or click the <strong>three dots (⋮)</strong> menu &gt; <strong>"Apps"</strong> &gt; <strong>"Install Spotify"</strong>.</li>
+                            <li>Click <strong>Install</strong> — a desktop shortcut will be created automatically!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TOUCHSCREEN ON-SCREEN VIRTUAL KEYBOARD -->
+    <div id="pos-virtual-keyboard" class="virtual-keyboard-panel vk-hidden" aria-hidden="true">
+        <div class="vk-header-bar">
+            <div class="vk-field-indicator">
+                <span class="vk-target-icon">⌨</span>
+                <span id="vk-target-name">Item Search</span>
+                <span class="vk-preview-text" id="vk-preview-text"></span>
+            </div>
+            <div class="vk-header-actions">
+                <button type="button" class="vk-bar-btn" id="vk-btn-layout" title="Switch Keyboard Layout">🔢 123</button>
+                <button type="button" class="vk-bar-btn" id="vk-btn-clear" title="Clear Input Field">Clear</button>
+                <button type="button" class="vk-bar-btn vk-btn-hide" id="vk-btn-close" title="Hide Keyboard">Close ⯆</button>
+            </div>
+        </div>
+        <div class="vk-keys-container" id="vk-keys-container"></div>
+    </div>
+
+    <!-- Embedded Default Database & Application Engine Scripts -->
+    <script src="data/db-default.js"></script>
+    <script src="js/app.js?v=7.1"></script>
+</body>
+</html>

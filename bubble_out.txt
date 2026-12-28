@@ -1,0 +1,6 @@
+﻿
+EVENT_BUBBLE_TEST: {
+  "nameInpHerd": false,
+  "parentHerd": false,
+  "modalHerd": false
+}

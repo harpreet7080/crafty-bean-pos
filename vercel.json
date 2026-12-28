@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "framework": null,
+  "cleanUrls": true,
+  "functions": {
+    "api/**/*.js": {
+      "memory": 256,
+      "maxDuration": 10,
+      "includeFiles": "data/**"
+    }
+  },
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/menu",
+      "destination": "/menu.html"
+    },
+    {
+      "source": "/qr",
+      "destination": "/qr.html"
+    },
+    {
+      "source": "/qr-stand",
+      "destination": "/qr.html"
+    },
+    {
+      "source": "/api/orders/:path*",
+      "destination": "/api/orders?id=:path*"
+    },
+    {
+      "source": "/api/items/:path*",
+      "destination": "/api/items?slug=:path*"
+    },
+    {
+      "source": "/api/settings/:path*",
+      "destination": "/api/settings?slug=:path*"
+    },
+    {
+      "source": "/download-offline-package",
+      "destination": "/Spotify_Web_Offline.zip"
+    },
+    {
+      "source": "/download-installer",
+      "destination": "/Install_Spotify.exe"
+    },
+    {
+      "source": "/Video_Web_Offline.zip",
+      "destination": "/Spotify_Web_Offline.zip"
+    },
+    {
+      "source": "/Install_Video.exe",
+      "destination": "/Install_Spotify.exe"
+    }
+  ]
+}

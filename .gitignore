@@ -1,0 +1,12 @@
+.vercel
+.env*
+node_modules/
+dist/
+tmp_edge_profile/
+*.exe
+*.7z
+*.zip
+*.sqlite
+
+.vercel
+.env*

@@ -1,0 +1,7 @@
+﻿
+MODAL_STATUS: {
+  "modalBeforeHidden": false,
+  "vkBeforeVisible": false,
+  "modalAfterHidden": false,
+  "vkAfterVisible": false
+}
