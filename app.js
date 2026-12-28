@@ -4502,7 +4502,7 @@
 
     function generateReceiptHtml(order) {
         let storeName = state.settings?.billStoreName || state.settings?.restaurantName || 'Crafty Bean';
-        if (!storeName || storeName === 'Video' || storeName === 'Spotify') storeName = 'Crafty Bean';
+        if (!storeName || storeName === 'Video' || storeName === 'Spotify' || /demo/i.test(storeName)) storeName = 'Crafty Bean';
         const city = state.settings.city || 'SHAHKOT';
         const gstin = state.settings.gstin || '03ILYPS9916L1ZU';
         const cityGstin = `${city} ${gstin}`;

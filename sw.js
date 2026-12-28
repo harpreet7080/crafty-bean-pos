@@ -1,5 +1,5 @@
 // Spotify — Service Worker for 100% Offline PWA Operation
-const CACHE_NAME = 'spotify-cache-v6.7';
+const CACHE_NAME = 'spotify-cache-v6.8';
 
 const OFFLINE_URLS = [
   '/',
